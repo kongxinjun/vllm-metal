@@ -170,6 +170,22 @@ def analyze(path: str) -> None:
     print("upward steps by bucket (MB):", {k: round(v, 1) for k, v in steps.items()})
 
 
+def trend(path: str, window: int = 49) -> None:
+    """Window minima: total footprint and the resident base without the KV pool
+    (IOAccelerator) and transient logits/logprob tensors (Malloc Large)."""
+    rows = [json.loads(x) for x in open(path) if '"footprint_mb": -1' not in x]
+    print(f"{len(rows)} cycles; window = {window} cycles")
+    for i in range(0, len(rows) - window + 1, window):
+        w = rows[i:i + window]
+        base = [r["footprint_mb"] - r["cats"].get("IOAccelerator (graphics)", 0)
+                - r["cats"].get("Malloc Large", 0) for r in w]
+        small = [r["cats"].get("Malloc Small", 0) + r["cats"].get("Untagged", 0) for r in w]
+        print(f"  cycles {w[0]['cycle']:4d}-{w[-1]['cycle']:4d}: min footprint {min(r['footprint_mb'] for r in w):7.1f}"
+              f"  min base {min(base):7.1f}  median base {sorted(base)[len(base) // 2]:7.1f}"
+              f"  malloc-small+untagged {min(small):6.1f}..{max(small):6.1f}"
+              f"  fds {max(r['fds'] for r in w)} threads {max(r['threads'] for r in w)}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8361)
@@ -180,8 +196,11 @@ if __name__ == "__main__":
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--out", default="/tmp/r6/soak.jsonl")
     ap.add_argument("--analyze")
+    ap.add_argument("--trend")
     a = ap.parse_args()
-    if a.analyze:
+    if a.trend:
+        trend(a.trend)
+    elif a.analyze:
         analyze(a.analyze)
     else:
         MODEL = a.model

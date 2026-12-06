@@ -194,12 +194,16 @@ def main() -> int:
     ap.add_argument("--poison", choices=["nan", "big"], default="nan")
     ap.add_argument("--replay")
     ap.add_argument("--out", default="/tmp/r6/paged_fuzz.jsonl")
+    ap.add_argument("--no-nax", action="store_true", help="enum with NAX off (tiled prefill routes)")
     args = ap.parse_args()
     _capture_outputs()
     if args.replay:
         cases = [json.loads(args.replay)]
     elif args.mode == "enum":
         cases = list(enum_cases())
+        if args.no_nax:
+            for c in cases:
+                c["nax"] = False
     else:
         gen = mixed_case if args.mode == "mixed" else gqa_window_case
         cases = [gen(random.Random(args.seed * 100003 + i)) for i in range(args.cases)]

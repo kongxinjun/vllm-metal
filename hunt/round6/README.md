@@ -31,6 +31,14 @@ Never use `python -I` (drops PYTHONPATH, imports another checkout).
 | `gguf_raw_fuzz.py` | #1406 #1458 | IQ2_XS / IQ2_XXS added; SIMD fast vs legacy qmv; row counts not multiple of NR; B=1..9,40; MoE `gather_matmul` with shared and per-assignment x | gguf-py dequant + float64 |
 | `test_fs_tier_stateful.py` | #1470 #1398 | hypothesis state machine: stores/loads in flight, injected write errors, restarts; accounting vs disk, temp files, LRU vs model (`FS_MODEL_DISTINCT=1` intended distinct reservation, `0` main's per-job count) | reference LRU model |
 | `vlm_mixed_parity.py` | #1484 | Qwen3-VL image + text requests mixed, 96-token budget, repeated images (mm cache), batch vs solo; solo vs `mlx_vlm.generate` | solo / mlx-vlm |
+| `determinism.py` | #1189 | 48 mixed requests, three fresh engines, tokens and logprobs must be bit-identical | run-to-run |
+| `gguf_tiny_e2e.py` | #1448 #1469 GGUF MoE | tiny random GGUFs from the loader-test writers (qwen3moe, qwen35, merged GDN inputs, qwen35moe, dense Gemma 4) served end to end; `--oracle loader` compares with vllm-metal's own loaded model. Use `MLX_ENABLE_TF32=0` | source model / loader |
+| `offload_serve_probe.py`, `offload_roundtrip.py` | #1388 | offload restore via `vllm serve`, reading external prefix-cache hits from `/metrics` (round 5's 1 GiB in-order replay never restored anything) | cold run |
+| `gdn_lazy_fuzz.py` | lazy GDN | conv/recurrent decode+prefill kernels plus deferred state updates over a multi-step schedule (join/leave, slot reorder, zero/copy/flush) | float64 recurrence |
+| `dflash_random_draft.py` | #1451 | random one-layer DFlash draft (native and Speculators layout); greedy spec vs no-spec; `--blocks`, `--schedule`, `--mixed` | target-only run, mlx_lm at divergences |
+| `prism_parity.py` | #1378 | Ternary-Bonsai served vs mlx-vlm language model | mlx-vlm |
+| `awq_parity.py` | #1333 | AWQ served at fp16/bf16 vs numpy dequantization (AutoAWQ nibble order) | numpy + mlx_lm fp32 |
+| `mla_tiny_e2e.py` | MLA | tiny random DeepSeek-V2 dense/MoE served vs mlx_lm | mlx_lm |
 | `resource_soak.py` | round-4 suspicion | hour-scale soak, one request-shape bucket per cycle, footprint split by category; `--analyze` | per-bucket growth |
 
 ## Repros

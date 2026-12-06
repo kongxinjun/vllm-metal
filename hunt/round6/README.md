@@ -39,6 +39,7 @@ Never use `python -I` (drops PYTHONPATH, imports another checkout).
 | `prism_parity.py` | #1378 | Ternary-Bonsai served vs mlx-vlm language model | mlx-vlm |
 | `awq_parity.py` | #1333 | AWQ served at fp16/bf16 vs numpy dequantization (AutoAWQ nibble order) | numpy + mlx_lm fp32 |
 | `mla_tiny_e2e.py` | MLA | tiny random DeepSeek-V2 dense/MoE served vs mlx_lm | mlx_lm |
+| `test_tq_prefill_plan.py` | TQ prefill | hypothesis property test of the bounded-materialization planner: gather sources, dedup, restore permutation, workspace cap, admission threshold (CPU only) | brute force |
 | `resource_soak.py` | round-4 suspicion | hour-scale soak, one request-shape bucket per cycle, footprint split by category; `--analyze` | per-bucket growth |
 
 ## Repros

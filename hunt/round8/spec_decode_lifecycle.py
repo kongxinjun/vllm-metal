@@ -107,11 +107,16 @@ def run_inprocess_oracle_and_stress(
                 .outputs[0]
                 .token_ids
             )
-            if out != base_outs[0]:
-                return False, f"canary mismatch: {out[:8]} != {base_outs[0][:8]}"
+            if out != canary_ref:
+                return False, f"canary mismatch: {out[:8]} != {canary_ref[:8]}"
             return True, "ok"
         except Exception as e:
             return False, f"{type(e).__name__}: {e}"
+
+    # Capture B=1 canary reference on spec_llm itself before stress
+    canary_ref = list(
+        spec_llm.generate([prompts[0]], greedy_sp, use_tqdm=False)[0].outputs[0].token_ids
+    )
 
     # Case 1: Mixed-length batch greedy equivalence + chunked prefill + prefix cache
     try:

@@ -62,105 +62,105 @@ def run_mps_sampling(model: str, out_path: Path, *, gpu_mem: float = 0.35) -> di
     alt_id = (t0_id + 1) % min(len(tok), vocab_size)
     alt_id2 = (t0_id + 2) % min(len(tok), vocab_size)
 
-    cases: list[tuple[str, list[str], list[SamplingParams], Any]] = [
+    cases: list[tuple[str, list[str], Any, Any]] = [
         # Semantic verification of #1534: allowed_token_ids
         (
             "mps_allowed_single",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, allowed_token_ids=[alt_id])],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, allowed_token_ids=[alt_id])],
             lambda outs: all(t == alt_id for t in outs[0].outputs[0].token_ids),
         ),
         (
             "mps_allowed_pair",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=6, allowed_token_ids=[alt_id, alt_id2])],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=6, allowed_token_ids=[alt_id, alt_id2])],
             lambda outs: all(t in {alt_id, alt_id2} for t in outs[0].outputs[0].token_ids),
         ),
         (
             "mps_allowed_empty",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, allowed_token_ids=[])],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, allowed_token_ids=[])],
             None,
         ),
         (
             "mps_allowed_oob_high",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, allowed_token_ids=[vocab_size + 5])],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, allowed_token_ids=[vocab_size + 5])],
             None,
         ),
         (
             "mps_allowed_oob_neg",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, allowed_token_ids=[-1])],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, allowed_token_ids=[-1])],
             None,
         ),
         # Semantic verification of #1534: logit_bias
         (
             "mps_logit_bias_force",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, logit_bias={alt_id: 100.0})],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, logit_bias={alt_id: 100.0})],
             lambda outs: all(t == alt_id for t in outs[0].outputs[0].token_ids),
         ),
         (
             "mps_logit_bias_suppress",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, logit_bias={t0_id: -100.0})],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, logit_bias={t0_id: -100.0})],
             lambda outs: outs[0].outputs[0].token_ids[0] != t0_id,
         ),
         (
             "mps_logit_bias_oob_high",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, logit_bias={vocab_size + 10: 5.0})],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, logit_bias={vocab_size + 10: 5.0})],
             None,
         ),
         (
             "mps_logit_bias_oob_neg",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, logit_bias={-5: 5.0})],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, logit_bias={-5: 5.0})],
             None,
         ),
         # Semantic verification of #1534: min_tokens
         (
             "mps_min_tokens_blocks_stop",
             [prompt],
-            [SamplingParams(temperature=0.0, min_tokens=4, max_tokens=8, stop_token_ids=[t0_id])],
+            lambda: [SamplingParams(temperature=0.0, min_tokens=4, max_tokens=8, stop_token_ids=[t0_id])],
             lambda outs: len(outs[0].outputs[0].token_ids) >= 4,
         ),
         (
             "mps_min_tokens_gt_max_tokens",
             [prompt],
-            [SamplingParams(temperature=0.0, min_tokens=10, max_tokens=4, stop_token_ids=[t0_id])],
-            None,
+            lambda: [SamplingParams(temperature=0.0, min_tokens=10, max_tokens=4, stop_token_ids=[t0_id])],
+            "expect_reject",
         ),
         (
             "mps_min_tokens_all_masked_restore",
             [prompt],
-            [SamplingParams(temperature=0.0, min_tokens=4, max_tokens=6, allowed_token_ids=[alt_id], stop_token_ids=[alt_id])],
+            lambda: [SamplingParams(temperature=0.0, min_tokens=4, max_tokens=6, allowed_token_ids=[alt_id], stop_token_ids=[alt_id])],
             None,
         ),
         # Semantic verification of #1598: penalties
         (
             "mps_repetition_penalty",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=8, repetition_penalty=1.8)],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=8, repetition_penalty=1.8)],
             lambda outs: len(outs[0].outputs[0].token_ids) > 0,
         ),
         (
             "mps_frequency_penalty",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=8, frequency_penalty=2.0)],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=8, frequency_penalty=2.0)],
             lambda outs: len(outs[0].outputs[0].token_ids) > 0,
         ),
         (
             "mps_presence_penalty",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=8, presence_penalty=2.0)],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=8, presence_penalty=2.0)],
             lambda outs: len(outs[0].outputs[0].token_ids) > 0,
         ),
         (
             "mps_all_penalties_plus_bias_allowed",
             [prompt],
-            [
+            lambda: [
                 SamplingParams(
                     temperature=0.7,
                     top_p=0.9,
@@ -182,7 +182,7 @@ def run_mps_sampling(model: str, out_path: Path, *, gpu_mem: float = 0.35) -> di
         (
             "mps_mixed_batch_controls",
             [prompt, prompt, prompt, prompt],
-            [
+            lambda: [
                 SamplingParams(temperature=0.0, max_tokens=6),
                 SamplingParams(temperature=0.0, max_tokens=6, allowed_token_ids=[alt_id]),
                 SamplingParams(temperature=0.0, max_tokens=6, logit_bias={alt_id2: 100.0}),
@@ -198,79 +198,80 @@ def run_mps_sampling(model: str, out_path: Path, *, gpu_mem: float = 0.35) -> di
         (
             "mps_topk_int32_overflow_2p31",
             [prompt],
-            [SamplingParams(temperature=0.7, top_p=0.95, top_k=2**31, seed=1, max_tokens=4)],
+            lambda: [SamplingParams(temperature=0.7, top_p=0.95, top_k=2**31, seed=1, max_tokens=4)],
             None,
         ),
         (
             "mps_topk_int64_max",
             [prompt],
-            [SamplingParams(temperature=0.7, top_p=0.95, top_k=2**63 - 1, seed=1, max_tokens=4)],
+            lambda: [SamplingParams(temperature=0.7, top_p=0.95, top_k=2**63 - 1, seed=1, max_tokens=4)],
             None,
         ),
         (
             "mps_topk_only_2p31",
             [prompt],
-            [SamplingParams(temperature=0.7, top_p=1.0, top_k=2**31, seed=1, max_tokens=4)],
+            lambda: [SamplingParams(temperature=0.7, top_p=1.0, top_k=2**31, seed=1, max_tokens=4)],
             None,
         ),
         # n > 1, logprobs, prompt_logprobs, prompt_logprob_start
         (
             "mps_n_gt_1_penalties",
             [prompt],
-            [SamplingParams(temperature=0.8, n=3, seed=7, max_tokens=6, repetition_penalty=1.2, allowed_token_ids=[t0_id, alt_id, alt_id2])],
+            lambda: [SamplingParams(temperature=0.8, n=3, seed=7, max_tokens=6, repetition_penalty=1.2, allowed_token_ids=[t0_id, alt_id, alt_id2])],
             lambda outs: len(outs[0].outputs) == 3,
         ),
         (
             "mps_logprobs_5",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, logprobs=5)],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, logprobs=5)],
             lambda outs: outs[0].outputs[0].logprobs is not None,
         ),
         (
             "mps_logprobs_minus_1",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=2, logprobs=-1)],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=2, logprobs=-1)],
             None,
         ),
         (
             "mps_prompt_logprobs",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, prompt_logprobs=3)],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, prompt_logprobs=3)],
             lambda outs: outs[0].prompt_logprobs is not None,
         ),
         (
             "mps_prompt_logprob_start",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, prompt_logprobs=2, prompt_logprob_start=1)],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, prompt_logprobs=2, prompt_logprob_start=1)],
             None,
         ),
         # Unsupported controls on MPS: must be cleanly rejected
         (
             "mps_reject_bad_words",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, bad_words=["Paris"])],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, bad_words=["Paris"])],
             "expect_reject",
         ),
         (
             "mps_reject_structured_outputs",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, structured_outputs=StructuredOutputsParams(choice=["a", "b"]))],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, structured_outputs=StructuredOutputsParams(choice=["a", "b"]))],
             "expect_reject",
         ),
         (
             "mps_reject_logprob_token_ids",
             [prompt],
-            [SamplingParams(temperature=0.0, max_tokens=4, logprob_token_ids=[alt_id])],
+            lambda: [SamplingParams(temperature=0.0, max_tokens=4, logprob_token_ids=[alt_id])],
             "expect_reject",
         ),
     ]
 
     summary = {"suite": "mps_sampling", "passed": 0, "rejected": 0, "failed": 0, "crashed": 0}
-    for name, prompts, sps, validator in cases:
+    for name, prompts, sp_factory, validator in cases:
         check_swap_guard(swap0)
         rec: dict[str, Any] = {"suite": "mps_sampling", "case": name}
         t0 = time.monotonic()
         try:
+            sps = sp_factory()
             outs = llm.generate(prompts, sps, use_tqdm=False)
             rec["elapsed_s"] = round(time.monotonic() - t0, 3)
             rec["token_ids"] = [list(o.outputs[0].token_ids) for o in outs]
@@ -319,13 +320,13 @@ def run_feature_gating(model: str, out_path: Path, *, lora_path: str | None = No
         # MPS combinations
         ("mps_lora", {"VLLM_METAL_BACKEND": "mps"}, {"enable_lora": True}),
         ("mps_sleep", {"VLLM_METAL_BACKEND": "mps"}, {"enable_sleep_mode": True}),
-        ("mps_turboquant", {"VLLM_METAL_BACKEND": "mps"}, {"additional_config": {"kv_cache_compression": "turboquant"}}),
+        ("mps_turboquant", {"VLLM_METAL_BACKEND": "mps"}, {"additional_config": {"turboquant": True}}),
         ("mps_spec_ngram", {"VLLM_METAL_BACKEND": "mps"}, {"speculative_config": {"method": "ngram", "num_speculative_tokens": 2, "prompt_lookup_max": 2}}),
         ("mps_spec_draft_model", {"VLLM_METAL_BACKEND": "mps"}, {"speculative_config": {"method": "draft_model", "model": model, "num_speculative_tokens": 2}}),
         ("mps_pooling_embed", {"VLLM_METAL_BACKEND": "mps"}, {"runner": "pooling", "convert": "embed"}),
         # MLX pooling combinations (check SERVED_ON claims in feature_support.py!)
         ("mlx_pooling_lora", {"VLLM_METAL_BACKEND": "mlx"}, {"runner": "pooling", "convert": "embed", "enable_lora": True, "max_lora_rank": 8}),
-        ("mlx_pooling_turboquant", {"VLLM_METAL_BACKEND": "mlx"}, {"runner": "pooling", "convert": "embed", "additional_config": {"kv_cache_compression": "turboquant"}}),
+        ("mlx_pooling_turboquant", {"VLLM_METAL_BACKEND": "mlx"}, {"runner": "pooling", "convert": "embed", "additional_config": {"turboquant": True}}),
         ("mlx_pooling_sleep", {"VLLM_METAL_BACKEND": "mlx"}, {"runner": "pooling", "convert": "embed", "enable_sleep_mode": True}),
         ("mlx_pooling_spec_ngram", {"VLLM_METAL_BACKEND": "mlx"}, {"runner": "pooling", "convert": "embed", "speculative_config": {"method": "ngram", "num_speculative_tokens": 2, "prompt_lookup_max": 2}}),
     ]
@@ -337,7 +338,7 @@ def run_feature_gating(model: str, out_path: Path, *, lora_path: str | None = No
         "lora_path = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None\n"
         "llm = LLM(**kw)\n"
         "if kw.get('runner') == 'pooling':\n"
-        "    if lora_path:\n"
+        "    if lora_path and kw.get('enable_lora'):\n"
         "        from vllm.lora.request import LoRARequest\n"
         "        out = llm.embed(['hello world'], lora_request=LoRARequest('r8', 1, lora_path))\n"
         "    else:\n"
@@ -345,10 +346,10 @@ def run_feature_gating(model: str, out_path: Path, *, lora_path: str | None = No
         "    if kw.get('enable_sleep_mode'):\n"
         "        llm.sleep(1); llm.wake_up()\n"
         "        out = llm.embed(['hello world'])\n"
-        "    print('EMBED_OK', len(out[0].outputs.embedding))\n"
+        "    print('EMBED_OK', len(out[0].outputs.embedding), flush=True)\n"
         "else:\n"
         "    out = llm.generate(['Hello'], SamplingParams(temperature=0.0, max_tokens=4), use_tqdm=False)\n"
-        "    print('GEN_OK', out[0].outputs[0].token_ids)\n"
+        "    print('GEN_OK', out[0].outputs[0].token_ids, flush=True)\n"
     )
     for name, env_extra, extra_kw in combos:
         kw = {
@@ -365,12 +366,13 @@ def run_feature_gating(model: str, out_path: Path, *, lora_path: str | None = No
             env=env,
             timeout=90,
         )
-        out_line = (res["stdout"].strip().splitlines() or [""])[-1]
+        out_all = res["stdout"]
+        out_line = (out_all.strip().splitlines() or [""])[-1]
         err_tail = "\n".join(res["stderr"].strip().splitlines()[-12:])
         if res["timed_out"]:
             status = "timeout"
             summary["timeout"] += 1
-        elif res["returncode"] == 0 and ("GEN_OK" in out_line or "EMBED_OK" in out_line):
+        elif res["returncode"] == 0 and ("GEN_OK" in out_all or "EMBED_OK" in out_all):
             status = "ok"
             summary["ok"] += 1
         elif "NotImplementedError" in err_tail or "ValueError" in err_tail:

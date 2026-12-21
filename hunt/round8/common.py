@@ -33,13 +33,13 @@ def make_tiny_qwen3(
     *,
     vocab_size: int | None = None,
     num_hidden_layers: int = 2,
-    hidden_size: int = 128,
+    hidden_size: int = 256,
     num_attention_heads: int = 4,
     num_key_value_heads: int = 2,
-    head_dim: int = 32,
-    intermediate_size: int = 256,
+    head_dim: int = 64,
+    intermediate_size: int = 512,
     dtype: str = "bfloat16",
-    tokenizer_src: str = "Qwen/Qwen3-0.6B",
+    tokenizer_src: str = "/Users/zwx/.cache/hunt-models/Qwen2.5-0.5B-Instruct-AWQ",
     seed: int = 42,
 ) -> Path:
     """Create a tiny Qwen3 checkpoint using a cached real tokenizer.
@@ -55,8 +55,16 @@ def make_tiny_qwen3(
         return out_dir
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    tok = AutoTokenizer.from_pretrained(tokenizer_src, local_files_only=True)
-    tok.save_pretrained(out_dir)
+    tok_src_path = Path(tokenizer_src)
+    if tok_src_path.is_dir():
+        for fname in ("tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt", "special_tokens_map.json"):
+            src_f = tok_src_path / fname
+            if src_f.exists():
+                shutil.copy2(src_f, out_dir / fname)
+        tok = AutoTokenizer.from_pretrained(out_dir, local_files_only=True)
+    else:
+        tok = AutoTokenizer.from_pretrained(tokenizer_src, local_files_only=True)
+        tok.save_pretrained(out_dir)
 
     actual_vocab = vocab_size if vocab_size is not None else max(len(tok), tok.vocab_size)
     cfg = Qwen3Config(

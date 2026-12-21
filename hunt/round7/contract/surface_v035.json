@@ -1,0 +1,4192 @@
+{
+ "vllm_version": "0.35.0",
+ "engine_args": [
+  "_api_process_count",
+  "_api_process_rank",
+  "additional_config",
+  "aggregate_engine_logging",
+  "all2all_backend",
+  "allow_deprecated_quantization",
+  "allowed_local_media_path",
+  "allowed_media_domains",
+  "async_scheduling",
+  "async_scheduling_depth",
+  "attention_backend",
+  "attention_config",
+  "aux_output_config",
+  "block_size",
+  "cache_aware_admission_threshold",
+  "cache_aware_admission_window",
+  "checkpoint_prepare_on_startup",
+  "code_revision",
+  "collect_detailed_traces",
+  "compilation_config",
+  "config_format",
+  "convert",
+  "cp_kv_cache_interleave_size",
+  "cpu_distributed_timeout_seconds",
+  "cpu_offload_gb",
+  "cpu_offload_params",
+  "cudagraph_capture_sizes",
+  "cudagraph_metrics",
+  "custom_histogram_buckets",
+  "data_parallel_address",
+  "data_parallel_backend",
+  "data_parallel_coordinator_startup_timeout_seconds",
+  "data_parallel_external_lb",
+  "data_parallel_hybrid_lb",
+  "data_parallel_multi_port_external_lb",
+  "data_parallel_rank",
+  "data_parallel_rpc_port",
+  "data_parallel_size",
+  "data_parallel_size_local",
+  "data_parallel_start_rank",
+  "dbo_decode_token_threshold",
+  "dbo_prefill_token_threshold",
+  "dbo_schedule",
+  "dcp_comm_backend",
+  "dcp_kv_cache_interleave_size",
+  "dcp_q_replicate",
+  "decode_context_parallel_size",
+  "default_mm_loras",
+  "device_ids",
+  "diffusion_config",
+  "disable_chunked_mm_input",
+  "disable_custom_all_reduce",
+  "disable_hybrid_kv_cache_manager",
+  "disable_log_stats",
+  "disable_nccl_for_dp_synchronization",
+  "disable_sliding_window",
+  "distributed_executor_backend",
+  "distributed_timeout_seconds",
+  "download_dir",
+  "dp_sync_interval",
+  "dtype",
+  "ec_events_config",
+  "ec_manager_config",
+  "ec_transfer_config",
+  "elastic_ep_max_dp_size",
+  "enable_batch_sharded_sampling",
+  "enable_chunked_prefill",
+  "enable_cumem_allocator",
+  "enable_dbo",
+  "enable_elastic_ep",
+  "enable_ep_weight_filter",
+  "enable_eplb",
+  "enable_expert_parallel",
+  "enable_extensible_kv_cache",
+  "enable_fault_tolerance",
+  "enable_flashinfer_autotune",
+  "enable_hc_sp",
+  "enable_layerwise_nvtx_tracing",
+  "enable_log_requests",
+  "enable_logging_iteration_details",
+  "enable_lora",
+  "enable_lora_embedding_modules",
+  "enable_mamba_cache_stochastic_rounding",
+  "enable_mamba_shared_prefix_checkpoint",
+  "enable_mfu_metrics",
+  "enable_mixed_moe_lora_format",
+  "enable_mm_embeds",
+  "enable_mm_processor_stats",
+  "enable_moe_shared_loras",
+  "enable_nccl_comm_suspend",
+  "enable_prefix_caching",
+  "enable_prompt_embeds",
+  "enable_return_routed_experts",
+  "enable_shm_tensor_arena",
+  "enable_sleep_mode",
+  "enable_tower_connector_lora",
+  "enable_trace_replay",
+  "encoder_cache_size",
+  "enforce_eager",
+  "engram_config",
+  "eplb_config",
+  "expert_placement_strategy",
+  "fail_on_environ_validation",
+  "fault_tolerance_config",
+  "fully_sharded_loras",
+  "gdn_prefill_backend",
+  "generation_config",
+  "gpu_memory_utilization",
+  "hf_config_path",
+  "hf_overrides",
+  "hf_token",
+  "ignore_patterns",
+  "interleave_mm_strings",
+  "io_processor_plugin",
+  "ir_op_priority",
+  "jit_monitor_mode",
+  "jit_monitor_verbose",
+  "kda_decode_backend",
+  "kda_prefill_backend",
+  "kernel_config",
+  "kv_cache_dtype",
+  "kv_cache_dtype_skip_layers",
+  "kv_cache_memory_bytes",
+  "kv_cache_metrics",
+  "kv_cache_metrics_sample",
+  "kv_events_config",
+  "kv_offloading_backend",
+  "kv_offloading_size",
+  "kv_sharing_fast_prefill",
+  "kv_transfer_config",
+  "language_model_only",
+  "limit_mm_per_prompt",
+  "linear_backend",
+  "load_format",
+  "log_level",
+  "logging_config",
+  "logits_processors",
+  "logprobs_mode",
+  "long_prefill_token_threshold",
+  "long_prefill_token_threshold_adaptive",
+  "lora_dtype",
+  "lora_split_k_reduction",
+  "lora_target_modules",
+  "mamba_backend",
+  "mamba_block_size",
+  "mamba_cache_dtype",
+  "mamba_cache_philox_rounds",
+  "mamba_config",
+  "mamba_prefill_backend",
+  "mamba_ssm_cache_dtype",
+  "mamba_ssu_algorithm",
+  "masked_token_ids",
+  "master_addr",
+  "master_port",
+  "max_async_kv_loads_per_step",
+  "max_cpu_loras",
+  "max_cudagraph_capture_size",
+  "max_expert_lora_rank",
+  "max_logprobs",
+  "max_lora_cls_labels",
+  "max_lora_rank",
+  "max_loras",
+  "max_model_len",
+  "max_num_active_seqs",
+  "max_num_batched_tokens",
+  "max_num_inflight_kv_loads",
+  "max_num_queued_reqs",
+  "max_num_queued_tokens",
+  "max_num_scheduled_tokens",
+  "max_num_seqs",
+  "max_parallel_loading_workers",
+  "media_io_kwargs",
+  "mm_device_do_normalize",
+  "mm_encoder_attn_backend",
+  "mm_encoder_attn_dtype",
+  "mm_encoder_fp8_scale_path",
+  "mm_encoder_fp8_scale_save_margin",
+  "mm_encoder_fp8_scale_save_path",
+  "mm_encoder_only",
+  "mm_encoder_tp_mode",
+  "mm_hasher_algorithm",
+  "mm_ipc_gpu_memory_gb",
+  "mm_processor_cache_gb",
+  "mm_processor_cache_type",
+  "mm_processor_device",
+  "mm_processor_kwargs",
+  "mm_shm_cache_buffer_name",
+  "mm_shm_cache_max_object_size_mb",
+  "mm_tensor_ipc",
+  "model",
+  "model_class_overrides",
+  "model_impl",
+  "model_loader_extra_config",
+  "model_weights",
+  "moe_backend",
+  "monokernel",
+  "nnodes",
+  "node_rank",
+  "num_gpu_blocks_override",
+  "numa_bind",
+  "numa_bind_cpus",
+  "numa_bind_nodes",
+  "offload_backend",
+  "offload_group_size",
+  "offload_num_in_group",
+  "offload_params",
+  "offload_prefetch_step",
+  "optimization_level",
+  "otlp_traces_endpoint",
+  "override_generation_config",
+  "per_request_spec_decode_metrics",
+  "performance_mode",
+  "pipeline_parallel_size",
+  "pooler_config",
+  "pp_microbatch_min_tokens",
+  "prefill_context_parallel_size",
+  "prefill_schedule_interval",
+  "prefix_cache_retention_interval",
+  "prefix_caching_hash_algo",
+  "prefix_match_unit",
+  "profiler_config",
+  "pt_load_map_location",
+  "quantization",
+  "quantization_config",
+  "ray_workers_use_nsight",
+  "reasoning_config",
+  "reasoning_parser",
+  "reasoning_parser_plugin",
+  "renderer_num_workers",
+  "replayssm_buffer_len",
+  "return_sampling_mask",
+  "revision",
+  "runner",
+  "safetensors_load_strategy",
+  "safetensors_prefetch_block_size",
+  "safetensors_prefetch_num_threads",
+  "scheduler_cls",
+  "scheduler_reserve_full_isl",
+  "scheduling_policy",
+  "seed",
+  "served_model_name",
+  "show_hidden_metrics_for_version",
+  "shuffle_safetensors_files",
+  "shutdown_timeout",
+  "skip_mm_profiling",
+  "skip_tokenizer_init",
+  "sleep_mode_backend",
+  "sleep_mode_offload_cudagraph",
+  "sleep_preserve_parameter_names",
+  "sparse_indexer_topk_backend",
+  "spec_method",
+  "spec_model",
+  "spec_tokens",
+  "specialize_active_lora",
+  "speculative_config",
+  "stream_interval",
+  "structured_outputs_config",
+  "swa_bounded_replay",
+  "tensor_parallel_size",
+  "tokenizer",
+  "tokenizer_mode",
+  "tokenizer_revision",
+  "tokens_only",
+  "trust_remote_code",
+  "ubatch_size",
+  "use_fp64_gumbel",
+  "use_replayssm",
+  "use_tqdm_on_load",
+  "video_pruning_method",
+  "video_pruning_rate",
+  "watchdog_config",
+  "watermark",
+  "watermark_config",
+  "weight_transfer_config",
+  "worker_cls",
+  "worker_extension_cls"
+ ],
+ "serve_cli": {
+  "headless": {
+   "flags": [
+    "--headless"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "headless_client_handshake_address": {
+   "flags": [
+    "--headless-client-handshake-address"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "str"
+  },
+  "api_server_count": {
+   "flags": [
+    "--api-server-count",
+    "-asc"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "config": {
+   "flags": [
+    "--config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "grpc": {
+   "flags": [
+    "--grpc"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "lora_modules": {
+   "flags": [
+    "--lora-modules"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "chat_template": {
+   "flags": [
+    "--chat-template"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "chat_template_content_format": {
+   "flags": [
+    "--chat-template-content-format"
+   ],
+   "choices": [
+    "auto",
+    "openai",
+    "string"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "trust_request_chat_template": {
+   "flags": [
+    "--trust-request-chat-template",
+    "--no-trust-request-chat-template"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "trust_request_mm_kwargs": {
+   "flags": [
+    "--trust-request-mm-kwargs",
+    "--no-trust-request-mm-kwargs"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "default_chat_template_kwargs": {
+   "flags": [
+    "--default-chat-template-kwargs"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "loads"
+  },
+  "reasoning_effort_map": {
+   "flags": [
+    "--reasoning-effort-map"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "loads"
+  },
+  "response_role": {
+   "flags": [
+    "--response-role"
+   ],
+   "choices": null,
+   "default": "'assistant'",
+   "type": "str"
+  },
+  "return_tokens_as_token_ids": {
+   "flags": [
+    "--return-tokens-as-token-ids",
+    "--no-return-tokens-as-token-ids"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_auto_tool_choice": {
+   "flags": [
+    "--enable-auto-tool-choice",
+    "--disable-auto-tool-choice"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "exclude_tools_when_tool_choice_none": {
+   "flags": [
+    "--exclude-tools-when-tool-choice-none",
+    "--no-exclude-tools-when-tool-choice-none"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "tool_call_parser": {
+   "flags": [
+    "--tool-call-parser"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "tool_parser_plugin": {
+   "flags": [
+    "--tool-parser-plugin"
+   ],
+   "choices": null,
+   "default": "''",
+   "type": "str"
+  },
+  "tool_strict_level": {
+   "flags": [
+    "--tool-strict-level"
+   ],
+   "choices": [
+    "auto",
+    "function",
+    "parameter",
+    null
+   ],
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "tool_server": {
+   "flags": [
+    "--tool-server"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "max_log_len": {
+   "flags": [
+    "--max-log-len"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "enable_prompt_tokens_details": {
+   "flags": [
+    "--enable-prompt-tokens-details",
+    "--disable-prompt-tokens-details"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_per_request_metrics": {
+   "flags": [
+    "--enable-per-request-metrics",
+    "--disable-per-request-metrics"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_server_load_tracking": {
+   "flags": [
+    "--enable-server-load-tracking",
+    "--disable-server-load-tracking"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_force_include_usage": {
+   "flags": [
+    "--enable-force-include-usage",
+    "--disable-force-include-usage"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "sse_keep_alive_interval": {
+   "flags": [
+    "--sse-keep-alive-interval"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "enable_tokenizer_info_endpoint": {
+   "flags": [
+    "--enable-tokenizer-info-endpoint",
+    "--disable-tokenizer-info-endpoint"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_log_outputs": {
+   "flags": [
+    "--enable-log-outputs",
+    "--disable-log-outputs"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_log_deltas": {
+   "flags": [
+    "--enable-log-deltas",
+    "--disable-log-deltas"
+   ],
+   "choices": null,
+   "default": "True",
+   "type": "None"
+  },
+  "cohere_is_reasoning_model": {
+   "flags": [
+    "--cohere-is-reasoning-model",
+    "--no-cohere-is-reasoning-model"
+   ],
+   "choices": null,
+   "default": "True",
+   "type": "None"
+  },
+  "cohere_format": {
+   "flags": [
+    "--cohere-format"
+   ],
+   "choices": null,
+   "default": "'cmd4'",
+   "type": "str"
+  },
+  "anthropic_disabled_thinking_effort": {
+   "flags": [
+    "--anthropic-disabled-thinking-effort"
+   ],
+   "choices": [
+    "auto",
+    "high",
+    "low",
+    "max",
+    "medium",
+    "none",
+    "xhigh"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "log_error_stack": {
+   "flags": [
+    "--log-error-stack",
+    "--no-log-error-stack"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "tokens_only": {
+   "flags": [
+    "--tokens-only",
+    "--no-tokens-only"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_scale_out": {
+   "flags": [
+    "--enable-scale-out",
+    "--disable-scale-out"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "fingerprint_mode": {
+   "flags": [
+    "--fingerprint-mode"
+   ],
+   "choices": [
+    "custom",
+    "full",
+    "hash",
+    "none"
+   ],
+   "default": "'full'",
+   "type": "str"
+  },
+  "fingerprint_value": {
+   "flags": [
+    "--fingerprint-value"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "max_tokenize_tokens": {
+   "flags": [
+    "--max-tokenize-tokens"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "host": {
+   "flags": [
+    "--host"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "port": {
+   "flags": [
+    "--port"
+   ],
+   "choices": null,
+   "default": "8000",
+   "type": "int"
+  },
+  "mm_tensor_refs_config": {
+   "flags": [
+    "--mm-tensor-refs-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "grpc_port": {
+   "flags": [
+    "--grpc-port"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "data_parallel_supervisor_port": {
+   "flags": [
+    "--data-parallel-supervisor-port"
+   ],
+   "choices": null,
+   "default": "9256",
+   "type": "int"
+  },
+  "dp_supervisor_probe_interval_s": {
+   "flags": [
+    "--dp-supervisor-probe-interval-s"
+   ],
+   "choices": null,
+   "default": "5.0",
+   "type": "float"
+  },
+  "dp_supervisor_probe_timeout_s": {
+   "flags": [
+    "--dp-supervisor-probe-timeout-s"
+   ],
+   "choices": null,
+   "default": "5.0",
+   "type": "float"
+  },
+  "dp_supervisor_probe_failure_threshold": {
+   "flags": [
+    "--dp-supervisor-probe-failure-threshold"
+   ],
+   "choices": null,
+   "default": "3",
+   "type": "int"
+  },
+  "uds": {
+   "flags": [
+    "--uds"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "uvicorn_log_level": {
+   "flags": [
+    "--uvicorn-log-level"
+   ],
+   "choices": [
+    "critical",
+    "debug",
+    "error",
+    "info",
+    "trace",
+    "warning"
+   ],
+   "default": "'info'",
+   "type": "str"
+  },
+  "disable_uvicorn_access_log": {
+   "flags": [
+    "--disable-uvicorn-access-log",
+    "--enable-uvicorn-access-log"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "disable_access_log_for_endpoints": {
+   "flags": [
+    "--disable-access-log-for-endpoints"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "allow_credentials": {
+   "flags": [
+    "--allow-credentials",
+    "--no-allow-credentials"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "allowed_origins": {
+   "flags": [
+    "--allowed-origins"
+   ],
+   "choices": null,
+   "default": "[]",
+   "type": "loads"
+  },
+  "allowed_methods": {
+   "flags": [
+    "--allowed-methods"
+   ],
+   "choices": null,
+   "default": "['*']",
+   "type": "loads"
+  },
+  "allowed_headers": {
+   "flags": [
+    "--allowed-headers"
+   ],
+   "choices": null,
+   "default": "['*']",
+   "type": "loads"
+  },
+  "api_key": {
+   "flags": [
+    "--api-key"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "ssl_keyfile": {
+   "flags": [
+    "--ssl-keyfile"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "ssl_certfile": {
+   "flags": [
+    "--ssl-certfile"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "ssl_ca_certs": {
+   "flags": [
+    "--ssl-ca-certs"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "enable_ssl_refresh": {
+   "flags": [
+    "--enable-ssl-refresh",
+    "--disable-ssl-refresh"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "ssl_cert_reqs": {
+   "flags": [
+    "--ssl-cert-reqs"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "ssl_ciphers": {
+   "flags": [
+    "--ssl-ciphers"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "root_path": {
+   "flags": [
+    "--root-path"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "middleware": {
+   "flags": [
+    "--middleware"
+   ],
+   "choices": null,
+   "default": "[]",
+   "type": "str"
+  },
+  "enable_request_id_headers": {
+   "flags": [
+    "--enable-request-id-headers",
+    "--disable-request-id-headers"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "disable_fastapi_docs": {
+   "flags": [
+    "--disable-fastapi-docs",
+    "--enable-fastapi-docs"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "h11_max_incomplete_event_size": {
+   "flags": [
+    "--h11-max-incomplete-event-size"
+   ],
+   "choices": null,
+   "default": "4194304",
+   "type": "int"
+  },
+  "h11_max_header_count": {
+   "flags": [
+    "--h11-max-header-count"
+   ],
+   "choices": null,
+   "default": "256",
+   "type": "int"
+  },
+  "enable_offline_docs": {
+   "flags": [
+    "--enable-offline-docs",
+    "--disable-offline-docs"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_flash_late_interaction": {
+   "flags": [
+    "--enable-flash-late-interaction",
+    "--disable-flash-late-interaction"
+   ],
+   "choices": null,
+   "default": "True",
+   "type": "None"
+  },
+  "model": {
+   "flags": [
+    "--model"
+   ],
+   "choices": null,
+   "default": "'Qwen/Qwen3-0.6B'",
+   "type": "str"
+  },
+  "runner": {
+   "flags": [
+    "--runner"
+   ],
+   "choices": [
+    "auto",
+    "draft",
+    "generate",
+    "pooling"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "convert": {
+   "flags": [
+    "--convert"
+   ],
+   "choices": [
+    "auto",
+    "classify",
+    "embed",
+    "none"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "tokenizer": {
+   "flags": [
+    "--tokenizer"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "str"
+  },
+  "tokenizer_mode": {
+   "flags": [
+    "--tokenizer-mode"
+   ],
+   "choices": null,
+   "default": "'auto'",
+   "type": "str"
+  },
+  "trust_remote_code": {
+   "flags": [
+    "--trust-remote-code",
+    "--no-trust-remote-code"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "dtype": {
+   "flags": [
+    "--dtype"
+   ],
+   "choices": [
+    "auto",
+    "bfloat16",
+    "float",
+    "float16",
+    "float32",
+    "half"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "seed": {
+   "flags": [
+    "--seed"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "hf_config_path": {
+   "flags": [
+    "--hf-config-path"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "allowed_local_media_path": {
+   "flags": [
+    "--allowed-local-media-path"
+   ],
+   "choices": null,
+   "default": "''",
+   "type": "str"
+  },
+  "allowed_media_domains": {
+   "flags": [
+    "--allowed-media-domains"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "revision": {
+   "flags": [
+    "--revision"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "code_revision": {
+   "flags": [
+    "--code-revision"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "tokenizer_revision": {
+   "flags": [
+    "--tokenizer-revision"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "max_model_len": {
+   "flags": [
+    "--max-model-len"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "human_readable_int_or_auto"
+  },
+  "quantization": {
+   "flags": [
+    "--quantization",
+    "-q"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "quantization_config": {
+   "flags": [
+    "--quantization-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "allow_deprecated_quantization": {
+   "flags": [
+    "--allow-deprecated-quantization",
+    "--no-allow-deprecated-quantization"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enforce_eager": {
+   "flags": [
+    "--enforce-eager",
+    "--no-enforce-eager"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_return_routed_experts": {
+   "flags": [
+    "--enable-return-routed-experts",
+    "--disable-return-routed-experts"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "return_sampling_mask": {
+   "flags": [
+    "--return-sampling-mask",
+    "--no-return-sampling-mask"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "max_logprobs": {
+   "flags": [
+    "--max-logprobs"
+   ],
+   "choices": null,
+   "default": "20",
+   "type": "int"
+  },
+  "logprobs_mode": {
+   "flags": [
+    "--logprobs-mode"
+   ],
+   "choices": [
+    "processed_logits",
+    "processed_logprobs",
+    "raw_logits",
+    "raw_logprobs"
+   ],
+   "default": "'raw_logprobs'",
+   "type": "str"
+  },
+  "use_fp64_gumbel": {
+   "flags": [
+    "--use-fp64-gumbel",
+    "--no-use-fp64-gumbel"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_trace_replay": {
+   "flags": [
+    "--enable-trace-replay",
+    "--disable-trace-replay"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "disable_sliding_window": {
+   "flags": [
+    "--disable-sliding-window",
+    "--enable-sliding-window"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "skip_tokenizer_init": {
+   "flags": [
+    "--skip-tokenizer-init",
+    "--no-skip-tokenizer-init"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_prompt_embeds": {
+   "flags": [
+    "--enable-prompt-embeds",
+    "--disable-prompt-embeds"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "served_model_name": {
+   "flags": [
+    "--served-model-name"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "config_format": {
+   "flags": [
+    "--config-format"
+   ],
+   "choices": null,
+   "default": "'auto'",
+   "type": "str"
+  },
+  "hf_token": {
+   "flags": [
+    "--hf-token"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "str"
+  },
+  "hf_overrides": {
+   "flags": [
+    "--hf-overrides"
+   ],
+   "choices": null,
+   "default": "{}",
+   "type": "union_dict_and_str"
+  },
+  "model_class_overrides": {
+   "flags": [
+    "--model-class-overrides"
+   ],
+   "choices": null,
+   "default": "{}",
+   "type": "_parse_type"
+  },
+  "pooler_config": {
+   "flags": [
+    "--pooler-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "generation_config": {
+   "flags": [
+    "--generation-config"
+   ],
+   "choices": null,
+   "default": "'auto'",
+   "type": "str"
+  },
+  "override_generation_config": {
+   "flags": [
+    "--override-generation-config"
+   ],
+   "choices": null,
+   "default": "{}",
+   "type": "_parse_type"
+  },
+  "enable_sleep_mode": {
+   "flags": [
+    "--enable-sleep-mode",
+    "--disable-sleep-mode"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "sleep_mode_backend": {
+   "flags": [
+    "--sleep-mode-backend"
+   ],
+   "choices": null,
+   "default": "'cumem'",
+   "type": "str"
+  },
+  "sleep_mode_offload_cudagraph": {
+   "flags": [
+    "--sleep-mode-offload-cudagraph",
+    "--no-sleep-mode-offload-cudagraph"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "sleep_preserve_parameter_names": {
+   "flags": [
+    "--sleep-preserve-parameter-names"
+   ],
+   "choices": null,
+   "default": "[]",
+   "type": "str"
+  },
+  "masked_token_ids": {
+   "flags": [
+    "--masked-token-ids"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "enable_cumem_allocator": {
+   "flags": [
+    "--enable-cumem-allocator",
+    "--disable-cumem-allocator"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_nccl_comm_suspend": {
+   "flags": [
+    "--enable-nccl-comm-suspend",
+    "--disable-nccl-comm-suspend"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "checkpoint_prepare_on_startup": {
+   "flags": [
+    "--checkpoint-prepare-on-startup",
+    "--no-checkpoint-prepare-on-startup"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "model_impl": {
+   "flags": [
+    "--model-impl"
+   ],
+   "choices": null,
+   "default": "'auto'",
+   "type": "str"
+  },
+  "logits_processors": {
+   "flags": [
+    "--logits-processors"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "io_processor_plugin": {
+   "flags": [
+    "--io-processor-plugin"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "renderer_num_workers": {
+   "flags": [
+    "--renderer-num-workers"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "load_format": {
+   "flags": [
+    "--load-format"
+   ],
+   "choices": null,
+   "default": "'auto'",
+   "type": "str"
+  },
+  "download_dir": {
+   "flags": [
+    "--download-dir"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "safetensors_load_strategy": {
+   "flags": [
+    "--safetensors-load-strategy"
+   ],
+   "choices": [
+    "eager",
+    "lazy",
+    "prefetch",
+    "torchao",
+    null
+   ],
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "safetensors_prefetch_num_threads": {
+   "flags": [
+    "--safetensors-prefetch-num-threads"
+   ],
+   "choices": null,
+   "default": "8",
+   "type": "int"
+  },
+  "safetensors_prefetch_block_size": {
+   "flags": [
+    "--safetensors-prefetch-block-size"
+   ],
+   "choices": null,
+   "default": "16777216",
+   "type": "human_readable_int"
+  },
+  "model_loader_extra_config": {
+   "flags": [
+    "--model-loader-extra-config"
+   ],
+   "choices": null,
+   "default": "{}",
+   "type": "union_dict_and_str"
+  },
+  "ignore_patterns": {
+   "flags": [
+    "--ignore-patterns"
+   ],
+   "choices": null,
+   "default": "['original/**/*']",
+   "type": "str"
+  },
+  "use_tqdm_on_load": {
+   "flags": [
+    "--use-tqdm-on-load",
+    "--no-use-tqdm-on-load"
+   ],
+   "choices": null,
+   "default": "True",
+   "type": "None"
+  },
+  "pt_load_map_location": {
+   "flags": [
+    "--pt-load-map-location"
+   ],
+   "choices": null,
+   "default": "'cpu'",
+   "type": "union_dict_and_str"
+  },
+  "shuffle_safetensors_files": {
+   "flags": [
+    "--shuffle-safetensors-files",
+    "--no-shuffle-safetensors-files"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "attention_backend": {
+   "flags": [
+    "--attention-backend"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "mamba_backend": {
+   "flags": [
+    "--mamba-backend"
+   ],
+   "choices": null,
+   "default": "<MambaBackendEnum.TRITON: 'triton'>",
+   "type": "str"
+  },
+  "mamba_ssu_algorithm": {
+   "flags": [
+    "--mamba-ssu-algorithm"
+   ],
+   "choices": [
+    "auto",
+    "horizontal",
+    "simple",
+    "vertical",
+    null
+   ],
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "mamba_prefill_backend": {
+   "flags": [
+    "--mamba-prefill-backend"
+   ],
+   "choices": null,
+   "default": "<MambaBackendEnum.TRITON: 'triton'>",
+   "type": "str"
+  },
+  "enable_mamba_cache_stochastic_rounding": {
+   "flags": [
+    "--enable-mamba-cache-stochastic-rounding",
+    "--disable-mamba-cache-stochastic-rounding"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "mamba_cache_philox_rounds": {
+   "flags": [
+    "--mamba-cache-philox-rounds"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "reasoning_parser": {
+   "flags": [
+    "--reasoning-parser"
+   ],
+   "choices": null,
+   "default": "''",
+   "type": "parse_reasoning_parser"
+  },
+  "reasoning_parser_plugin": {
+   "flags": [
+    "--reasoning-parser-plugin"
+   ],
+   "choices": null,
+   "default": "''",
+   "type": "str"
+  },
+  "distributed_executor_backend": {
+   "flags": [
+    "--distributed-executor-backend"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "pipeline_parallel_size": {
+   "flags": [
+    "--pipeline-parallel-size",
+    "-pp"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "master_addr": {
+   "flags": [
+    "--master-addr"
+   ],
+   "choices": null,
+   "default": "'127.0.0.1'",
+   "type": "str"
+  },
+  "master_port": {
+   "flags": [
+    "--master-port"
+   ],
+   "choices": null,
+   "default": "29501",
+   "type": "int"
+  },
+  "nnodes": {
+   "flags": [
+    "--nnodes",
+    "-n"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "node_rank": {
+   "flags": [
+    "--node-rank",
+    "-r"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "distributed_timeout_seconds": {
+   "flags": [
+    "--distributed-timeout-seconds"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "cpu_distributed_timeout_seconds": {
+   "flags": [
+    "--cpu-distributed-timeout-seconds"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "numa_bind": {
+   "flags": [
+    "--numa-bind",
+    "--no-numa-bind"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "numa_bind_nodes": {
+   "flags": [
+    "--numa-bind-nodes"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "numa_bind_cpus": {
+   "flags": [
+    "--numa-bind-cpus"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "device_ids": {
+   "flags": [
+    "--device-ids"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "<lambda>"
+  },
+  "tensor_parallel_size": {
+   "flags": [
+    "--tensor-parallel-size",
+    "-tp"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "decode_context_parallel_size": {
+   "flags": [
+    "--decode-context-parallel-size",
+    "-dcp"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "dcp_comm_backend": {
+   "flags": [
+    "--dcp-comm-backend"
+   ],
+   "choices": [
+    "a2a",
+    "ag_rs",
+    null
+   ],
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "dcp_q_replicate": {
+   "flags": [
+    "--dcp-q-replicate",
+    "--no-dcp-q-replicate"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "dcp_kv_cache_interleave_size": {
+   "flags": [
+    "--dcp-kv-cache-interleave-size"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "cp_kv_cache_interleave_size": {
+   "flags": [
+    "--cp-kv-cache-interleave-size"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "prefill_context_parallel_size": {
+   "flags": [
+    "--prefill-context-parallel-size",
+    "-pcp"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "data_parallel_size": {
+   "flags": [
+    "--data-parallel-size",
+    "-dp"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "data_parallel_rank": {
+   "flags": [
+    "--data-parallel-rank",
+    "-dpn"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "data_parallel_start_rank": {
+   "flags": [
+    "--data-parallel-start-rank",
+    "-dpr"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "data_parallel_size_local": {
+   "flags": [
+    "--data-parallel-size-local",
+    "-dpl"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "data_parallel_address": {
+   "flags": [
+    "--data-parallel-address",
+    "-dpa"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "str"
+  },
+  "data_parallel_rpc_port": {
+   "flags": [
+    "--data-parallel-rpc-port",
+    "-dpp"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "data_parallel_coordinator_startup_timeout_seconds": {
+   "flags": [
+    "--data-parallel-coordinator-startup-timeout-seconds"
+   ],
+   "choices": null,
+   "default": "120",
+   "type": "int"
+  },
+  "data_parallel_backend": {
+   "flags": [
+    "--data-parallel-backend",
+    "-dpb"
+   ],
+   "choices": null,
+   "default": "'mp'",
+   "type": "str"
+  },
+  "data_parallel_hybrid_lb": {
+   "flags": [
+    "--data-parallel-hybrid-lb",
+    "--no-data-parallel-hybrid-lb",
+    "-dph"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "data_parallel_external_lb": {
+   "flags": [
+    "--data-parallel-external-lb",
+    "--no-data-parallel-external-lb",
+    "-dpe"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "data_parallel_multi_port_external_lb": {
+   "flags": [
+    "--data-parallel-multi-port-external-lb",
+    "-dpm"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_hc_sp": {
+   "flags": [
+    "--enable-hc-sp",
+    "--disable-hc-sp"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_expert_parallel": {
+   "flags": [
+    "--enable-expert-parallel",
+    "-ep",
+    "--disable-expert-parallel"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_batch_sharded_sampling": {
+   "flags": [
+    "--enable-batch-sharded-sampling",
+    "--disable-batch-sharded-sampling"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "enable_ep_weight_filter": {
+   "flags": [
+    "--enable-ep-weight-filter",
+    "--disable-ep-weight-filter"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "all2all_backend": {
+   "flags": [
+    "--all2all-backend"
+   ],
+   "choices": [
+    "allgather_reducescatter",
+    "alltoall_batched",
+    "auto",
+    "deepep_high_throughput",
+    "deepep_low_latency",
+    "deepep_v2",
+    "flashinfer_all2allv",
+    "flashinfer_nvlink_one_sided",
+    "flashinfer_nvlink_two_sided",
+    "mooncake_ep",
+    "moonep",
+    "mori",
+    "mori_high_throughput",
+    "mori_low_latency",
+    "naive",
+    "nixl_ep",
+    "pplx"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "enable_dbo": {
+   "flags": [
+    "--enable-dbo",
+    "--disable-dbo"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_shm_tensor_arena": {
+   "flags": [
+    "--enable-shm-tensor-arena",
+    "--disable-shm-tensor-arena"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "ubatch_size": {
+   "flags": [
+    "--ubatch-size"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "enable_elastic_ep": {
+   "flags": [
+    "--enable-elastic-ep",
+    "--disable-elastic-ep"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "elastic_ep_max_dp_size": {
+   "flags": [
+    "--elastic-ep-max-dp-size"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "dbo_decode_token_threshold": {
+   "flags": [
+    "--dbo-decode-token-threshold"
+   ],
+   "choices": null,
+   "default": "32",
+   "type": "int"
+  },
+  "dp_sync_interval": {
+   "flags": [
+    "--dp-sync-interval"
+   ],
+   "choices": null,
+   "default": "16",
+   "type": "int"
+  },
+  "dbo_prefill_token_threshold": {
+   "flags": [
+    "--dbo-prefill-token-threshold"
+   ],
+   "choices": null,
+   "default": "512",
+   "type": "int"
+  },
+  "dbo_schedule": {
+   "flags": [
+    "--dbo-schedule"
+   ],
+   "choices": [
+    "all-reduce-overlap",
+    "dispatch-combine-overlap",
+    null
+   ],
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "disable_nccl_for_dp_synchronization": {
+   "flags": [
+    "--disable-nccl-for-dp-synchronization",
+    "--enable-nccl-for-dp-synchronization"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "enable_eplb": {
+   "flags": [
+    "--enable-eplb",
+    "--disable-eplb"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "eplb_config": {
+   "flags": [
+    "--eplb-config"
+   ],
+   "choices": null,
+   "default": "EPLBConfig(window_size=1000, step_interval=3000, num_redundant_experts=None, dra",
+   "type": "parse_dataclass"
+  },
+  "expert_placement_strategy": {
+   "flags": [
+    "--expert-placement-strategy"
+   ],
+   "choices": [
+    "linear",
+    "round_robin"
+   ],
+   "default": "'linear'",
+   "type": "str"
+  },
+  "max_parallel_loading_workers": {
+   "flags": [
+    "--max-parallel-loading-workers"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "ray_workers_use_nsight": {
+   "flags": [
+    "--ray-workers-use-nsight",
+    "--no-ray-workers-use-nsight"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "disable_custom_all_reduce": {
+   "flags": [
+    "--disable-custom-all-reduce",
+    "--enable-custom-all-reduce"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "worker_cls": {
+   "flags": [
+    "--worker-cls"
+   ],
+   "choices": null,
+   "default": "'auto'",
+   "type": "str"
+  },
+  "worker_extension_cls": {
+   "flags": [
+    "--worker-extension-cls"
+   ],
+   "choices": null,
+   "default": "''",
+   "type": "str"
+  },
+  "enable_fault_tolerance": {
+   "flags": [
+    "--enable-fault-tolerance",
+    "--disable-fault-tolerance"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "fault_tolerance_config": {
+   "flags": [
+    "--fault-tolerance-config"
+   ],
+   "choices": null,
+   "default": "FaultToleranceConfig(engine_recovery_timeout_sec=120, request_failure_policy='fa",
+   "type": "parse_dataclass"
+  },
+  "block_size": {
+   "flags": [
+    "--block-size"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "gpu_memory_utilization": {
+   "flags": [
+    "--gpu-memory-utilization",
+    "--device-memory-utilization"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "kv_cache_memory_bytes": {
+   "flags": [
+    "--kv-cache-memory-bytes"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "enable_extensible_kv_cache": {
+   "flags": [
+    "--enable-extensible-kv-cache",
+    "--disable-extensible-kv-cache"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "kv_cache_dtype": {
+   "flags": [
+    "--kv-cache-dtype"
+   ],
+   "choices": null,
+   "default": "'auto'",
+   "type": "str"
+  },
+  "num_gpu_blocks_override": {
+   "flags": [
+    "--num-gpu-blocks-override"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "enable_prefix_caching": {
+   "flags": [
+    "--enable-prefix-caching",
+    "--disable-prefix-caching"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "prefix_caching_hash_algo": {
+   "flags": [
+    "--prefix-caching-hash-algo"
+   ],
+   "choices": [
+    "sha256",
+    "sha256_cbor",
+    "xxhash",
+    "xxhash_cbor"
+   ],
+   "default": "'sha256'",
+   "type": "str"
+  },
+  "prefix_cache_retention_interval": {
+   "flags": [
+    "--prefix-cache-retention-interval"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "_optional_type"
+  },
+  "kv_cache_dtype_skip_layers": {
+   "flags": [
+    "--kv-cache-dtype-skip-layers"
+   ],
+   "choices": null,
+   "default": "[]",
+   "type": "str"
+  },
+  "kv_sharing_fast_prefill": {
+   "flags": [
+    "--kv-sharing-fast-prefill",
+    "--no-kv-sharing-fast-prefill"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "swa_bounded_replay": {
+   "flags": [
+    "--swa-bounded-replay",
+    "--no-swa-bounded-replay"
+   ],
+   "choices": null,
+   "default": "True",
+   "type": "None"
+  },
+  "mamba_cache_dtype": {
+   "flags": [
+    "--mamba-cache-dtype"
+   ],
+   "choices": [
+    "auto",
+    "bfloat16",
+    "float16",
+    "float32"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "mamba_ssm_cache_dtype": {
+   "flags": [
+    "--mamba-ssm-cache-dtype"
+   ],
+   "choices": [
+    "auto",
+    "bfloat16",
+    "float16",
+    "float32"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "mamba_block_size": {
+   "flags": [
+    "--mamba-block-size"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "prefix_match_unit": {
+   "flags": [
+    "--prefix-match-unit"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "enable_mamba_shared_prefix_checkpoint": {
+   "flags": [
+    "--enable-mamba-shared-prefix-checkpoint",
+    "--disable-mamba-shared-prefix-checkpoint"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "replayssm_buffer_len": {
+   "flags": [
+    "--replayssm-buffer-len"
+   ],
+   "choices": null,
+   "default": "16",
+   "type": "int"
+  },
+  "use_replayssm": {
+   "flags": [
+    "--use-replayssm",
+    "--no-use-replayssm"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "kv_offloading_size": {
+   "flags": [
+    "--kv-offloading-size"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "kv_offloading_backend": {
+   "flags": [
+    "--kv-offloading-backend"
+   ],
+   "choices": [
+    "lmcache",
+    "native"
+   ],
+   "default": "'native'",
+   "type": "str"
+  },
+  "offload_backend": {
+   "flags": [
+    "--offload-backend"
+   ],
+   "choices": [
+    "auto",
+    "prefetch",
+    "uva"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "cpu_offload_gb": {
+   "flags": [
+    "--cpu-offload-gb"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "float"
+  },
+  "cpu_offload_params": {
+   "flags": [
+    "--cpu-offload-params"
+   ],
+   "choices": null,
+   "default": "set()",
+   "type": "str"
+  },
+  "offload_group_size": {
+   "flags": [
+    "--offload-group-size"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "offload_num_in_group": {
+   "flags": [
+    "--offload-num-in-group"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "offload_prefetch_step": {
+   "flags": [
+    "--offload-prefetch-step"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "offload_params": {
+   "flags": [
+    "--offload-params"
+   ],
+   "choices": null,
+   "default": "set()",
+   "type": "str"
+  },
+  "language_model_only": {
+   "flags": [
+    "--language-model-only",
+    "--no-language-model-only"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "limit_mm_per_prompt": {
+   "flags": [
+    "--limit-mm-per-prompt"
+   ],
+   "choices": null,
+   "default": "{}",
+   "type": "_parse_type"
+  },
+  "enable_mm_embeds": {
+   "flags": [
+    "--enable-mm-embeds",
+    "--disable-mm-embeds"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "media_io_kwargs": {
+   "flags": [
+    "--media-io-kwargs"
+   ],
+   "choices": null,
+   "default": "{}",
+   "type": "_parse_type"
+  },
+  "mm_processor_kwargs": {
+   "flags": [
+    "--mm-processor-kwargs"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "mm_processor_cache_gb": {
+   "flags": [
+    "--mm-processor-cache-gb"
+   ],
+   "choices": null,
+   "default": "4",
+   "type": "float"
+  },
+  "mm_processor_cache_type": {
+   "flags": [
+    "--mm-processor-cache-type"
+   ],
+   "choices": [
+    "lru",
+    "shm"
+   ],
+   "default": "'lru'",
+   "type": "str"
+  },
+  "mm_hasher_algorithm": {
+   "flags": [
+    "--mm-hasher-algorithm"
+   ],
+   "choices": [
+    "blake3",
+    "sha256",
+    "sha512"
+   ],
+   "default": "'blake3'",
+   "type": "str"
+  },
+  "mm_shm_cache_max_object_size_mb": {
+   "flags": [
+    "--mm-shm-cache-max-object-size-mb"
+   ],
+   "choices": null,
+   "default": "128",
+   "type": "int"
+  },
+  "mm_shm_cache_buffer_name": {
+   "flags": [
+    "--mm-shm-cache-buffer-name"
+   ],
+   "choices": null,
+   "default": "'vllm_mm_LHc7GzvxRy27RpqszUMIFg'",
+   "type": "str"
+  },
+  "mm_encoder_only": {
+   "flags": [
+    "--mm-encoder-only",
+    "--no-mm-encoder-only"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "mm_encoder_tp_mode": {
+   "flags": [
+    "--mm-encoder-tp-mode"
+   ],
+   "choices": [
+    "data",
+    "weights"
+   ],
+   "default": "'weights'",
+   "type": "str"
+  },
+  "mm_encoder_attn_backend": {
+   "flags": [
+    "--mm-encoder-attn-backend"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "mm_encoder_attn_dtype": {
+   "flags": [
+    "--mm-encoder-attn-dtype"
+   ],
+   "choices": [
+    "fp8",
+    null
+   ],
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "mm_encoder_fp8_scale_path": {
+   "flags": [
+    "--mm-encoder-fp8-scale-path"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "mm_encoder_fp8_scale_save_path": {
+   "flags": [
+    "--mm-encoder-fp8-scale-save-path"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "mm_encoder_fp8_scale_save_margin": {
+   "flags": [
+    "--mm-encoder-fp8-scale-save-margin"
+   ],
+   "choices": null,
+   "default": "1.5",
+   "type": "float"
+  },
+  "interleave_mm_strings": {
+   "flags": [
+    "--interleave-mm-strings",
+    "--no-interleave-mm-strings"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "skip_mm_profiling": {
+   "flags": [
+    "--skip-mm-profiling",
+    "--no-skip-mm-profiling"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "video_pruning_rate": {
+   "flags": [
+    "--video-pruning-rate"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "video_pruning_method": {
+   "flags": [
+    "--video-pruning-method"
+   ],
+   "choices": [
+    "evs",
+    "vidcom2"
+   ],
+   "default": "'evs'",
+   "type": "str"
+  },
+  "mm_tensor_ipc": {
+   "flags": [
+    "--mm-tensor-ipc"
+   ],
+   "choices": [
+    "direct_rpc",
+    "torch_shm"
+   ],
+   "default": "'direct_rpc'",
+   "type": "str"
+  },
+  "mm_processor_device": {
+   "flags": [
+    "--mm-processor-device"
+   ],
+   "choices": [
+    "auto",
+    "cpu"
+   ],
+   "default": "'auto'",
+   "type": "None"
+  },
+  "mm_ipc_gpu_memory_gb": {
+   "flags": [
+    "--mm-ipc-gpu-memory-gb"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "float"
+  },
+  "mm_device_do_normalize": {
+   "flags": [
+    "--mm-device-do-normalize",
+    "--no-mm-device-do-normalize"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "enable_lora": {
+   "flags": [
+    "--enable-lora",
+    "--disable-lora"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "max_loras": {
+   "flags": [
+    "--max-loras"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "max_lora_rank": {
+   "flags": [
+    "--max-lora-rank"
+   ],
+   "choices": [
+    1,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    320,
+    512
+   ],
+   "default": "16",
+   "type": "int"
+  },
+  "max_expert_lora_rank": {
+   "flags": [
+    "--max-expert-lora-rank"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "lora_split_k_reduction": {
+   "flags": [
+    "--lora-split-k-reduction"
+   ],
+   "choices": [
+    "atomic",
+    "kernel"
+   ],
+   "default": "'atomic'",
+   "type": "str"
+  },
+  "lora_dtype": {
+   "flags": [
+    "--lora-dtype"
+   ],
+   "choices": [
+    "auto",
+    "bfloat16",
+    "float16"
+   ],
+   "default": "'auto'",
+   "type": "str"
+  },
+  "enable_tower_connector_lora": {
+   "flags": [
+    "--enable-tower-connector-lora",
+    "--disable-tower-connector-lora"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "max_cpu_loras": {
+   "flags": [
+    "--max-cpu-loras"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "fully_sharded_loras": {
+   "flags": [
+    "--fully-sharded-loras",
+    "--no-fully-sharded-loras"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "lora_target_modules": {
+   "flags": [
+    "--lora-target-modules"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "enable_lora_embedding_modules": {
+   "flags": [
+    "--enable-lora-embedding-modules",
+    "--disable-lora-embedding-modules"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "default_mm_loras": {
+   "flags": [
+    "--default-mm-loras"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "specialize_active_lora": {
+   "flags": [
+    "--specialize-active-lora",
+    "--no-specialize-active-lora"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_mixed_moe_lora_format": {
+   "flags": [
+    "--enable-mixed-moe-lora-format",
+    "--disable-mixed-moe-lora-format"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_moe_shared_loras": {
+   "flags": [
+    "--enable-moe-shared-loras",
+    "--disable-moe-shared-loras"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "max_lora_cls_labels": {
+   "flags": [
+    "--max-lora-cls-labels"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "logging_config": {
+   "flags": [
+    "--logging-config"
+   ],
+   "choices": null,
+   "default": "'==SUPPRESS=='",
+   "type": "parse_dataclass"
+  },
+  "log_level": {
+   "flags": [
+    "--log-level"
+   ],
+   "choices": [
+    "CRITICAL",
+    "ERROR",
+    "WARNING",
+    "INFO",
+    "DEBUG",
+    "NOTSET"
+   ],
+   "default": "'==SUPPRESS=='",
+   "type": "None"
+  },
+  "show_hidden_metrics_for_version": {
+   "flags": [
+    "--show-hidden-metrics-for-version"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "otlp_traces_endpoint": {
+   "flags": [
+    "--otlp-traces-endpoint"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "collect_detailed_traces": {
+   "flags": [
+    "--collect-detailed-traces"
+   ],
+   "choices": [
+    "all",
+    "model",
+    "worker",
+    null
+   ],
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "per_request_spec_decode_metrics": {
+   "flags": [
+    "--per-request-spec-decode-metrics"
+   ],
+   "choices": [
+    "detailed",
+    "none",
+    "summary"
+   ],
+   "default": "'none'",
+   "type": "str"
+  },
+  "kv_cache_metrics": {
+   "flags": [
+    "--kv-cache-metrics",
+    "--no-kv-cache-metrics"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "kv_cache_metrics_sample": {
+   "flags": [
+    "--kv-cache-metrics-sample"
+   ],
+   "choices": null,
+   "default": "0.01",
+   "type": "float"
+  },
+  "custom_histogram_buckets": {
+   "flags": [
+    "--custom-histogram-buckets"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "cudagraph_metrics": {
+   "flags": [
+    "--cudagraph-metrics",
+    "--no-cudagraph-metrics"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_layerwise_nvtx_tracing": {
+   "flags": [
+    "--enable-layerwise-nvtx-tracing",
+    "--disable-layerwise-nvtx-tracing"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_mfu_metrics": {
+   "flags": [
+    "--enable-mfu-metrics",
+    "--disable-mfu-metrics"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "enable_logging_iteration_details": {
+   "flags": [
+    "--enable-logging-iteration-details",
+    "--disable-logging-iteration-details"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "jit_monitor_mode": {
+   "flags": [
+    "--jit-monitor-mode"
+   ],
+   "choices": [
+    "error",
+    "warn"
+   ],
+   "default": "'warn'",
+   "type": "str"
+  },
+  "jit_monitor_verbose": {
+   "flags": [
+    "--jit-monitor-verbose",
+    "--no-jit-monitor-verbose"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "max_num_batched_tokens": {
+   "flags": [
+    "--max-num-batched-tokens"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "human_readable_int"
+  },
+  "max_num_scheduled_tokens": {
+   "flags": [
+    "--max-num-scheduled-tokens"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "max_num_seqs": {
+   "flags": [
+    "--max-num-seqs"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "max_num_active_seqs": {
+   "flags": [
+    "--max-num-active-seqs"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "max_num_inflight_kv_loads": {
+   "flags": [
+    "--max-num-inflight-kv-loads"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "max_async_kv_loads_per_step": {
+   "flags": [
+    "--max-async-kv-loads-per-step"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "max_num_queued_reqs": {
+   "flags": [
+    "--max-num-queued-reqs"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "max_num_queued_tokens": {
+   "flags": [
+    "--max-num-queued-tokens"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "long_prefill_token_threshold": {
+   "flags": [
+    "--long-prefill-token-threshold"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "long_prefill_token_threshold_adaptive": {
+   "flags": [
+    "--long-prefill-token-threshold-adaptive",
+    "--no-long-prefill-token-threshold-adaptive"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "pp_microbatch_min_tokens": {
+   "flags": [
+    "--pp-microbatch-min-tokens"
+   ],
+   "choices": null,
+   "default": "4096",
+   "type": "int"
+  },
+  "scheduling_policy": {
+   "flags": [
+    "--scheduling-policy"
+   ],
+   "choices": [
+    "fcfs",
+    "priority"
+   ],
+   "default": "'fcfs'",
+   "type": "str"
+  },
+  "enable_chunked_prefill": {
+   "flags": [
+    "--enable-chunked-prefill",
+    "--disable-chunked-prefill"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "disable_chunked_mm_input": {
+   "flags": [
+    "--disable-chunked-mm-input",
+    "--enable-chunked-mm-input"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "encoder_cache_size": {
+   "flags": [
+    "--encoder-cache-size"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "scheduler_cls": {
+   "flags": [
+    "--scheduler-cls"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "scheduler_reserve_full_isl": {
+   "flags": [
+    "--scheduler-reserve-full-isl",
+    "--no-scheduler-reserve-full-isl"
+   ],
+   "choices": null,
+   "default": "True",
+   "type": "None"
+  },
+  "watermark": {
+   "flags": [
+    "--watermark"
+   ],
+   "choices": null,
+   "default": "0.0",
+   "type": "float"
+  },
+  "prefill_schedule_interval": {
+   "flags": [
+    "--prefill-schedule-interval"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "cache_aware_admission_window": {
+   "flags": [
+    "--cache-aware-admission-window"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "cache_aware_admission_threshold": {
+   "flags": [
+    "--cache-aware-admission-threshold"
+   ],
+   "choices": null,
+   "default": "0.5",
+   "type": "float"
+  },
+  "disable_hybrid_kv_cache_manager": {
+   "flags": [
+    "--disable-hybrid-kv-cache-manager",
+    "--enable-hybrid-kv-cache-manager"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "async_scheduling": {
+   "flags": [
+    "--async-scheduling",
+    "--no-async-scheduling"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "async_scheduling_depth": {
+   "flags": [
+    "--async-scheduling-depth"
+   ],
+   "choices": null,
+   "default": "2",
+   "type": "int"
+  },
+  "stream_interval": {
+   "flags": [
+    "--stream-interval"
+   ],
+   "choices": null,
+   "default": "1",
+   "type": "int"
+  },
+  "cudagraph_capture_sizes": {
+   "flags": [
+    "--cudagraph-capture-sizes"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "max_cudagraph_capture_size": {
+   "flags": [
+    "--max-cudagraph-capture-size"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "ir_op_priority": {
+   "flags": [
+    "--ir-op-priority"
+   ],
+   "choices": null,
+   "default": "IrOpPriorityConfig(rms_norm=[], fused_add_rms_norm=[], gelu_and_mul_sparse=[], r",
+   "type": "parse_dataclass"
+  },
+  "enable_flashinfer_autotune": {
+   "flags": [
+    "--enable-flashinfer-autotune",
+    "--disable-flashinfer-autotune"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "None"
+  },
+  "monokernel": {
+   "flags": [
+    "--monokernel",
+    "--no-monokernel"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "moe_backend": {
+   "flags": [
+    "--moe-backend"
+   ],
+   "choices": null,
+   "default": "'auto'",
+   "type": "<lambda>"
+  },
+  "linear_backend": {
+   "flags": [
+    "--linear-backend"
+   ],
+   "choices": [
+    "aiter",
+    "auto",
+    "b12x",
+    "conch",
+    "cutlass",
+    "deep_gemm",
+    "emulation",
+    "exllama",
+    "fbgemm",
+    "flashinfer_b12x",
+    "flashinfer_cudnn",
+    "flashinfer_cutedsl",
+    "flashinfer_cutlass",
+    "flashinfer_trtllm",
+    "humming",
+    "machete",
+    "marlin",
+    "torch",
+    "triton",
+    "xpu",
+    "xpu_woq"
+   ],
+   "default": "'auto'",
+   "type": "<lambda>"
+  },
+  "sparse_indexer_topk_backend": {
+   "flags": [
+    "--sparse-indexer-topk-backend"
+   ],
+   "choices": [
+    "aiter",
+    "auto",
+    "cooperative",
+    "deep_select",
+    "flashinfer",
+    "flashinfer_gvr2",
+    "per_row",
+    "persistent",
+    "torch"
+   ],
+   "default": "'auto'",
+   "type": "<lambda>"
+  },
+  "speculative_config": {
+   "flags": [
+    "--speculative-config",
+    "-sc"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "spec_method": {
+   "flags": [
+    "--spec-method"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "spec_model": {
+   "flags": [
+    "--spec-model"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "spec_tokens": {
+   "flags": [
+    "--spec-tokens"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "int"
+  },
+  "watermark_config": {
+   "flags": [
+    "--watermark-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "diffusion_config": {
+   "flags": [
+    "--diffusion-config",
+    "-dc"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "kv_transfer_config": {
+   "flags": [
+    "--kv-transfer-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "kv_events_config": {
+   "flags": [
+    "--kv-events-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "ec_events_config": {
+   "flags": [
+    "--ec-events-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "ec_transfer_config": {
+   "flags": [
+    "--ec-transfer-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "ec_manager_config": {
+   "flags": [
+    "--ec-manager-config"
+   ],
+   "choices": null,
+   "default": "EncoderCacheManagerConfig(encoder_cache_manager_cls=None, manager_config={})",
+   "type": "parse_dataclass"
+  },
+  "compilation_config": {
+   "flags": [
+    "--compilation-config",
+    "-cc"
+   ],
+   "choices": null,
+   "default": "{'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_for",
+   "type": "parse_dataclass"
+  },
+  "attention_config": {
+   "flags": [
+    "--attention-config",
+    "-ac"
+   ],
+   "choices": null,
+   "default": "AttentionConfig(backend=None, minimax_m3_msa_decode_backend='cutlass', backend_p",
+   "type": "parse_dataclass"
+  },
+  "engram_config": {
+   "flags": [
+    "--engram-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "reasoning_config": {
+   "flags": [
+    "--reasoning-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "kernel_config": {
+   "flags": [
+    "--kernel-config"
+   ],
+   "choices": null,
+   "default": "KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=[], fused_add_rms_norm=[",
+   "type": "parse_dataclass"
+  },
+  "additional_config": {
+   "flags": [
+    "--additional-config"
+   ],
+   "choices": null,
+   "default": "{}",
+   "type": "union_dict_and_str"
+  },
+  "structured_outputs_config": {
+   "flags": [
+    "--structured-outputs-config"
+   ],
+   "choices": null,
+   "default": "StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_ad",
+   "type": "parse_dataclass"
+  },
+  "aux_output_config": {
+   "flags": [
+    "--aux-output-config"
+   ],
+   "choices": null,
+   "default": "AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None)",
+   "type": "parse_dataclass"
+  },
+  "profiler_config": {
+   "flags": [
+    "--profiler-config"
+   ],
+   "choices": null,
+   "default": "ProfilerConfig(profiler=None, torch_profiler_dir='', torch_profiler_activities=N",
+   "type": "parse_dataclass"
+  },
+  "watchdog_config": {
+   "flags": [
+    "--watchdog-config"
+   ],
+   "choices": null,
+   "default": "WatchdogConfig(timeout=300, check_interval=10, dump_dir='')",
+   "type": "parse_dataclass"
+  },
+  "optimization_level": {
+   "flags": [
+    "--optimization-level"
+   ],
+   "choices": null,
+   "default": "<OptimizationLevel.O2: 2>",
+   "type": "str"
+  },
+  "performance_mode": {
+   "flags": [
+    "--performance-mode"
+   ],
+   "choices": [
+    "balanced",
+    "interactivity",
+    "throughput"
+   ],
+   "default": "'balanced'",
+   "type": "str"
+  },
+  "weight_transfer_config": {
+   "flags": [
+    "--weight-transfer-config"
+   ],
+   "choices": null,
+   "default": "None",
+   "type": "_optional_type"
+  },
+  "disable_log_stats": {
+   "flags": [
+    "--disable-log-stats"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "aggregate_engine_logging": {
+   "flags": [
+    "--aggregate-engine-logging"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "fail_on_environ_validation": {
+   "flags": [
+    "--fail-on-environ-validation",
+    "--no-fail-on-environ-validation"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  },
+  "shutdown_timeout": {
+   "flags": [
+    "--shutdown-timeout"
+   ],
+   "choices": null,
+   "default": "0",
+   "type": "int"
+  },
+  "gdn_prefill_backend": {
+   "flags": [
+    "--gdn-prefill-backend"
+   ],
+   "choices": [
+    "flashinfer",
+    "triton",
+    "cutedsl",
+    "aiter_flydsl",
+    "sycl",
+    "hip"
+   ],
+   "default": "None",
+   "type": "None"
+  },
+  "kda_prefill_backend": {
+   "flags": [
+    "--kda-prefill-backend"
+   ],
+   "choices": [
+    "auto",
+    "triton",
+    "flashkda",
+    "flashinfer",
+    "fused"
+   ],
+   "default": "None",
+   "type": "None"
+  },
+  "kda_decode_backend": {
+   "flags": [
+    "--kda-decode-backend"
+   ],
+   "choices": [
+    "auto",
+    "native",
+    "flashinfer",
+    "triton"
+   ],
+   "default": "None",
+   "type": "None"
+  },
+  "enable_log_requests": {
+   "flags": [
+    "--enable-log-requests",
+    "--disable-log-requests"
+   ],
+   "choices": null,
+   "default": "False",
+   "type": "None"
+  }
+ },
+ "sampling_params": [
+  "n",
+  "presence_penalty",
+  "frequency_penalty",
+  "repetition_penalty",
+  "temperature",
+  "watermarking",
+  "top_p",
+  "top_k",
+  "min_p",
+  "seed",
+  "stop",
+  "stop_token_ids",
+  "ignore_eos",
+  "max_tokens",
+  "min_tokens",
+  "logprobs",
+  "prompt_logprobs",
+  "prompt_logprob_token_ids",
+  "prompt_logprob_start",
+  "logprob_token_ids",
+  "flat_logprobs",
+  "detokenize",
+  "skip_special_tokens",
+  "spaces_between_special_tokens",
+  "include_stop_str_in_output",
+  "output_kind",
+  "stream_interval",
+  "skip_clone",
+  "output_text_buffer_length",
+  "_eos_token_id",
+  "_all_stop_token_ids",
+  "_watermarking_skipped",
+  "_stop_token_ids_set",
+  "structured_outputs",
+  "logit_bias",
+  "allowed_token_ids",
+  "extra_args",
+  "bad_words",
+  "_bad_words_token_ids",
+  "_detokenize_logprobs",
+  "skip_reading_prefix_cache",
+  "thinking_token_budget",
+  "repetition_detection",
+  "routed_experts_prompt_start",
+  "trace_decode_token_ids"
+ ],
+ "pooling_params": [
+  "use_activation",
+  "dimensions",
+  "step_tag_id",
+  "returned_token_ids",
+  "task",
+  "requires_token_ids",
+  "skip_reading_prefix_cache",
+  "late_interaction_params",
+  "extra_kwargs",
+  "output_kind",
+  "late_chunking_params"
+ ],
+ "http_requests": {
+  "vllm.entrypoints.anthropic.protocol.AnthropicCountTokensRequest": [
+   "chat_template_kwargs",
+   "messages",
+   "model",
+   "output_config",
+   "system",
+   "thinking",
+   "tool_choice",
+   "tools"
+  ],
+  "vllm.entrypoints.anthropic.protocol.AnthropicMessagesRequest": [
+   "cache_salt",
+   "chat_template_kwargs",
+   "ec_transfer_params",
+   "kv_transfer_params",
+   "max_tokens",
+   "messages",
+   "metadata",
+   "min_tokens",
+   "mm_payload",
+   "model",
+   "output_config",
+   "return_mm_kwargs",
+   "stop_sequences",
+   "stream",
+   "system",
+   "temperature",
+   "thinking",
+   "tool_choice",
+   "tools",
+   "top_k",
+   "top_p",
+   "vllm_xargs",
+   "watermarking"
+  ],
+  "vllm.entrypoints.generate.structured_decisions.protocol.StructuredDecisionRequest": [
+   "audio",
+   "cache_salt",
+   "chat_template_kwargs",
+   "images",
+   "instructions",
+   "joint",
+   "model",
+   "priority",
+   "questions",
+   "request_id",
+   "state",
+   "videos"
+  ],
+  "vllm.entrypoints.openai.chat_completion.protocol.BatchChatCompletionRequest": [
+   "add_generation_prompt",
+   "best_of",
+   "cache_salt",
+   "chat_template",
+   "chat_template_kwargs",
+   "continue_final_message",
+   "early_stopping",
+   "echo",
+   "frequency_penalty",
+   "guided_decoding_backend",
+   "include_reasoning",
+   "include_stop_str_in_output",
+   "length_penalty",
+   "logit_bias",
+   "logprob_token_ids",
+   "logprobs",
+   "max_completion_tokens",
+   "max_tokens",
+   "media_io_kwargs",
+   "messages",
+   "min_p",
+   "mm_processor_kwargs",
+   "model",
+   "n",
+   "presence_penalty",
+   "priority",
+   "repetition_penalty",
+   "request_id",
+   "response_format",
+   "return_token_ids",
+   "return_tokens_as_token_ids",
+   "seed",
+   "stop",
+   "structured_outputs",
+   "temperature",
+   "tool_choice",
+   "top_k",
+   "top_logprobs",
+   "top_p",
+   "use_beam_search",
+   "user",
+   "watermarking"
+  ],
+  "vllm.entrypoints.openai.chat_completion.protocol.ChatCompletionRequest": [
+   "add_generation_prompt",
+   "add_special_tokens",
+   "allowed_token_ids",
+   "bad_words",
+   "cache_salt",
+   "chat_template",
+   "chat_template_kwargs",
+   "continue_final_message",
+   "documents",
+   "ec_transfer_params",
+   "echo",
+   "frequency_penalty",
+   "ignore_eos",
+   "include_reasoning",
+   "include_stop_str_in_output",
+   "kv_transfer_params",
+   "length_penalty",
+   "logit_bias",
+   "logprob_token_ids",
+   "logprobs",
+   "max_completion_tokens",
+   "max_tokens",
+   "media_io_kwargs",
+   "messages",
+   "min_p",
+   "min_tokens",
+   "mm_payload",
+   "mm_processor_kwargs",
+   "model",
+   "n",
+   "parallel_tool_calls",
+   "presence_penalty",
+   "priority",
+   "prompt_logprobs",
+   "reasoning_effort",
+   "repetition_detection",
+   "repetition_penalty",
+   "request_id",
+   "response_format",
+   "return_mm_kwargs",
+   "return_prompt_text",
+   "return_token_ids",
+   "return_token_offsets",
+   "return_tokens_as_token_ids",
+   "return_weight_versions",
+   "routed_experts_prompt_start",
+   "seed",
+   "session_id",
+   "skip_special_tokens",
+   "spaces_between_special_tokens",
+   "stop",
+   "stop_token_ids",
+   "stream",
+   "stream_interval",
+   "stream_options",
+   "structured_outputs",
+   "temperature",
+   "thinking_token_budget",
+   "tool_choice",
+   "tools",
+   "top_k",
+   "top_logprobs",
+   "top_p",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_beam_search",
+   "user",
+   "vllm_xargs",
+   "watermarking"
+  ],
+  "vllm.entrypoints.openai.completion.protocol.CompletionRequest": [
+   "add_special_tokens",
+   "allowed_token_ids",
+   "bad_words",
+   "cache_salt",
+   "ec_transfer_params",
+   "echo",
+   "frequency_penalty",
+   "ignore_eos",
+   "include_stop_str_in_output",
+   "kv_transfer_params",
+   "length_penalty",
+   "logit_bias",
+   "logprob_token_ids",
+   "logprobs",
+   "max_tokens",
+   "min_p",
+   "min_tokens",
+   "mm_payload",
+   "model",
+   "n",
+   "presence_penalty",
+   "priority",
+   "prompt",
+   "prompt_embeds",
+   "prompt_logprobs",
+   "repetition_detection",
+   "repetition_penalty",
+   "request_id",
+   "response_format",
+   "return_mm_kwargs",
+   "return_token_ids",
+   "return_token_offsets",
+   "return_tokens_as_token_ids",
+   "return_weight_versions",
+   "routed_experts_prompt_start",
+   "seed",
+   "session_id",
+   "skip_special_tokens",
+   "spaces_between_special_tokens",
+   "stop",
+   "stop_token_ids",
+   "stream",
+   "stream_interval",
+   "stream_options",
+   "structured_outputs",
+   "suffix",
+   "temperature",
+   "thinking_token_budget",
+   "top_k",
+   "top_p",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_beam_search",
+   "user",
+   "vllm_xargs",
+   "watermarking"
+  ],
+  "vllm.entrypoints.openai.decisions.protocol.DecisionRequest": [
+   "cache_salt",
+   "input",
+   "joint",
+   "model",
+   "questions",
+   "safety_identifier"
+  ],
+  "vllm.entrypoints.openai.responses.protocol.ResponsesRequest": [
+   "background",
+   "cache_salt",
+   "chat_template_kwargs",
+   "ec_transfer_params",
+   "enable_response_messages",
+   "frequency_penalty",
+   "ignore_eos",
+   "include",
+   "include_reasoning",
+   "include_stop_str_in_output",
+   "input",
+   "instructions",
+   "kv_transfer_params",
+   "logit_bias",
+   "max_output_tokens",
+   "max_tool_calls",
+   "media_io_kwargs",
+   "metadata",
+   "min_p",
+   "mm_payload",
+   "mm_processor_kwargs",
+   "model",
+   "parallel_tool_calls",
+   "presence_penalty",
+   "previous_input_messages",
+   "previous_response_id",
+   "priority",
+   "prompt",
+   "prompt_cache_key",
+   "prompt_cache_options",
+   "prompt_cache_retention",
+   "reasoning",
+   "repetition_penalty",
+   "request_id",
+   "return_mm_kwargs",
+   "safety_identifier",
+   "seed",
+   "service_tier",
+   "session_id",
+   "skip_special_tokens",
+   "spaces_between_special_tokens",
+   "stop",
+   "stop_token_ids",
+   "store",
+   "stream",
+   "structured_outputs",
+   "temperature",
+   "text",
+   "thinking_token_budget",
+   "tool_choice",
+   "tools",
+   "top_k",
+   "top_logprobs",
+   "top_p",
+   "truncation",
+   "user",
+   "vllm_xargs",
+   "watermarking"
+  ],
+  "vllm.entrypoints.pooling.classify.protocol.ClassificationChatRequest": [
+   "add_generation_prompt",
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template",
+   "chat_template_kwargs",
+   "continue_final_message",
+   "media_io_kwargs",
+   "messages",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.classify.protocol.ClassificationCompletionRequest": [
+   "add_special_tokens",
+   "cache_salt",
+   "input",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.embed.protocol.CohereEmbedRequest": [
+   "embedding_types",
+   "images",
+   "input_type",
+   "inputs",
+   "max_tokens",
+   "model",
+   "output_dimension",
+   "priority",
+   "texts",
+   "truncate"
+  ],
+  "vllm.entrypoints.pooling.embed.protocol.EmbeddingBatchChatInputRequest": [
+   "add_generation_prompt",
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template",
+   "chat_template_kwargs",
+   "continue_final_message",
+   "dimensions",
+   "embed_dtype",
+   "encoding_format",
+   "endianness",
+   "input",
+   "media_io_kwargs",
+   "messages",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.embed.protocol.EmbeddingBatchChatRequest": [
+   "add_generation_prompt",
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template",
+   "chat_template_kwargs",
+   "continue_final_message",
+   "dimensions",
+   "embed_dtype",
+   "encoding_format",
+   "endianness",
+   "media_io_kwargs",
+   "messages",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.embed.protocol.EmbeddingChatInputRequest": [
+   "add_generation_prompt",
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template",
+   "chat_template_kwargs",
+   "continue_final_message",
+   "dimensions",
+   "embed_dtype",
+   "encoding_format",
+   "endianness",
+   "input",
+   "media_io_kwargs",
+   "messages",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.embed.protocol.EmbeddingChatRequest": [
+   "add_generation_prompt",
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template",
+   "chat_template_kwargs",
+   "continue_final_message",
+   "dimensions",
+   "embed_dtype",
+   "encoding_format",
+   "endianness",
+   "media_io_kwargs",
+   "messages",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.embed.protocol.EmbeddingCompletionRequest": [
+   "add_special_tokens",
+   "cache_salt",
+   "dimensions",
+   "embed_dtype",
+   "encoding_format",
+   "endianness",
+   "input",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.pooling.protocol.IOProcessorRequest": [
+   "cache_salt",
+   "data",
+   "embed_dtype",
+   "encoding_format",
+   "endianness",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "task",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.pooling.protocol.PoolingChatRequest": [
+   "add_generation_prompt",
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template",
+   "chat_template_kwargs",
+   "continue_final_message",
+   "dimensions",
+   "embed_dtype",
+   "encoding_format",
+   "endianness",
+   "media_io_kwargs",
+   "messages",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "task",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.pooling.protocol.PoolingCompletionRequest": [
+   "add_special_tokens",
+   "cache_salt",
+   "dimensions",
+   "embed_dtype",
+   "encoding_format",
+   "endianness",
+   "input",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "task",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.scoring.protocol.RerankRequest": [
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template_kwargs",
+   "documents",
+   "instruction",
+   "max_tokens_per_doc",
+   "max_tokens_per_query",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "query",
+   "request_id",
+   "return_documents",
+   "top_n",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.scoring.protocol.ScoreDataRequest": [
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template_kwargs",
+   "data_1",
+   "data_2",
+   "instruction",
+   "max_tokens_per_doc",
+   "max_tokens_per_query",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.scoring.protocol.ScoreQueriesDocumentsRequest": [
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template_kwargs",
+   "documents",
+   "instruction",
+   "max_tokens_per_doc",
+   "max_tokens_per_query",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "queries",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.scoring.protocol.ScoreQueriesItemsRequest": [
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template_kwargs",
+   "instruction",
+   "items",
+   "max_tokens_per_doc",
+   "max_tokens_per_query",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "queries",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.scoring.protocol.ScoreTextRequest": [
+   "add_special_tokens",
+   "cache_salt",
+   "chat_template_kwargs",
+   "instruction",
+   "max_tokens_per_doc",
+   "max_tokens_per_query",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "text_1",
+   "text_2",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.pooling.token_embed.protocol.TokenEmbeddingRequest": [
+   "add_special_tokens",
+   "cache_salt",
+   "dimensions",
+   "embed_dtype",
+   "encoding_format",
+   "endianness",
+   "input",
+   "late_chunking_params",
+   "mm_processor_kwargs",
+   "model",
+   "padding",
+   "priority",
+   "request_id",
+   "truncate_prompt_tokens",
+   "truncation_side",
+   "use_activation",
+   "user"
+  ],
+  "vllm.entrypoints.scale_out.token_in_token_out.protocol.AbortRequestsRequest": [
+   "request_ids"
+  ],
+  "vllm.entrypoints.scale_out.token_in_token_out.protocol.DerenderChatRequest": [
+   "chat_request",
+   "generate_response",
+   "model",
+   "prompt_token_ids",
+   "prompt_tokens",
+   "stream"
+  ],
+  "vllm.entrypoints.scale_out.token_in_token_out.protocol.DerenderChatStreamRequest": [
+   "chat_request",
+   "generate_chunk",
+   "model",
+   "prompt_token_ids",
+   "prompt_tokens",
+   "stream",
+   "stream_state"
+  ],
+  "vllm.entrypoints.scale_out.token_in_token_out.protocol.DerenderCompletionRequest": [
+   "completion_request",
+   "generate_responses",
+   "model",
+   "prompt_token_ids",
+   "prompt_tokens",
+   "stream"
+  ],
+  "vllm.entrypoints.scale_out.token_in_token_out.protocol.DerenderCompletionStreamRequest": [
+   "completion_request",
+   "generate_chunk",
+   "model",
+   "prompt_token_ids",
+   "prompt_tokens",
+   "stream",
+   "stream_state"
+  ],
+  "vllm.entrypoints.scale_out.token_in_token_out.protocol.GenerateRequest": [
+   "cache_salt",
+   "content_parts",
+   "ec_transfer_params",
+   "features",
+   "kv_transfer_params",
+   "model",
+   "output_mode",
+   "parse_context",
+   "priority",
+   "reasoning_ended",
+   "reasoning_parser_kwargs",
+   "request_id",
+   "return_token_ids",
+   "sampling_params",
+   "stream",
+   "stream_options",
+   "token_ids",
+   "token_offsets"
+  ],
+  "vllm.entrypoints.scale_out.token_in_token_out.protocol.RenderedGenerateRequest": [
+   "cache_salt",
+   "content_parts",
+   "ec_transfer_params",
+   "features",
+   "kv_transfer_params",
+   "model",
+   "output_mode",
+   "parse_context",
+   "priority",
+   "reasoning_ended",
+   "reasoning_parser_kwargs",
+   "request_id",
+   "return_token_ids",
+   "sampling_params",
+   "stream",
+   "stream_options",
+   "token_ids",
+   "token_offsets"
+  ],
+  "vllm.entrypoints.serve.lora.protocol.LoadLoRAAdapterRequest": [
+   "is_3d_lora_weight",
+   "load_inplace",
+   "lora_name",
+   "lora_path"
+  ],
+  "vllm.entrypoints.serve.lora.protocol.UnloadLoRAAdapterRequest": [
+   "lora_int_id",
+   "lora_name"
+  ],
+  "vllm.entrypoints.serve.tokenize.protocol.DetokenizeRequest": [
+   "model",
+   "tokens"
+  ],
+  "vllm.entrypoints.serve.tokenize.protocol.TokenizeChatRequest": [
+   "add_generation_prompt",
+   "add_special_tokens",
+   "chat_template",
+   "chat_template_kwargs",
+   "continue_final_message",
+   "documents",
+   "media_io_kwargs",
+   "messages",
+   "mm_processor_kwargs",
+   "model",
+   "reasoning_effort",
+   "response_format",
+   "return_token_strs",
+   "tools"
+  ],
+  "vllm.entrypoints.serve.tokenize.protocol.TokenizeCompletionRequest": [
+   "add_special_tokens",
+   "model",
+   "prompt",
+   "return_token_strs"
+  ],
+  "vllm.entrypoints.speech_to_text.transcription.protocol.TranscriptionRequest": [
+   "file",
+   "frequency_penalty",
+   "hotwords",
+   "include_stop_str_in_output",
+   "language",
+   "length_penalty",
+   "max_completion_tokens",
+   "min_p",
+   "model",
+   "n",
+   "presence_penalty",
+   "prompt",
+   "repetition_penalty",
+   "response_format",
+   "seed",
+   "stream",
+   "stream_continuous_usage_stats",
+   "stream_include_usage",
+   "temperature",
+   "timestamp_granularities",
+   "to_language",
+   "top_k",
+   "top_p",
+   "use_beam_search",
+   "vllm_xargs",
+   "watermarking"
+  ],
+  "vllm.entrypoints.speech_to_text.translation.protocol.TranslationRequest": [
+   "file",
+   "frequency_penalty",
+   "hotwords",
+   "include_stop_str_in_output",
+   "language",
+   "length_penalty",
+   "max_completion_tokens",
+   "min_p",
+   "model",
+   "n",
+   "presence_penalty",
+   "prompt",
+   "repetition_penalty",
+   "response_format",
+   "seed",
+   "stream",
+   "stream_continuous_usage_stats",
+   "stream_include_usage",
+   "temperature",
+   "to_language",
+   "top_k",
+   "top_p",
+   "use_beam_search",
+   "vllm_xargs",
+   "watermarking"
+  ]
+ }
+}

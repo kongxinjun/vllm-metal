@@ -44,9 +44,8 @@ with tempfile.TemporaryDirectory(prefix="r10_kv_") as tmp:
     disk_dir = Path(tmp) / "disk_kv"
     disk_dir.mkdir()
     extra = {
-        "offloading_backend": "metal",
         "secondary_tiers": [
-            {"tier_type": "disk", "root_dir": str(disk_dir), "max_size_gib": 0.25}
+            {"type": "fs", "root_dir": str(disk_dir), "max_size_gib": 0.25}
         ],
     }
     kv_cfg = {"kv_connector": "OffloadingConnector", "kv_role": "kv_both", "kv_connector_extra_config": extra}

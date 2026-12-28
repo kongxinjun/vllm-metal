@@ -64,12 +64,11 @@ def check_align_state_machine_unit(block_size: int = 16, seed: int = 0) -> dict[
     rng = random.Random(seed)
     num_blocks = 16
     cache = PagedStateCache(
-        num_layers=1,
-        num_slots=num_blocks,
-        conv_state_shape=(3, 4),
-        ssm_state_shape=(2, 2),
-        dtype=mx.float32,
-        layer_group_ordinals=(0,),
+        [
+            [mx.zeros((num_blocks, 3, 4), dtype=mx.float32)],
+            [mx.zeros((num_blocks, 2, 2), dtype=mx.float32)],
+        ],
+        group_ordinals=[0],
     )
     mgr = AlignStateManager([cache], block_size=block_size, prefix_caching=True)
 
@@ -118,7 +117,6 @@ def check_align_state_machine_unit(block_size: int = 16, seed: int = 0) -> dict[
             reqs[rid] = (end, bt)
 
         ctx = PagedAttentionContext(
-            is_prefill=True,
             slot_mapping=[],
             block_tables=[],
             context_lens=[],

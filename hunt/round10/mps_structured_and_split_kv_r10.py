@@ -165,24 +165,24 @@ def run_mps_split_kv_unit_and_e2e() -> None:
     code_unit = """
 import json
 import torch
-from vllm.v1.kv_cache_interface import FullAttentionSpec, KVCacheConfig, KVCacheGroupSpec, KVCacheLayout, KVCacheTensor
+from vllm.v1.kv_cache_interface import AttentionSpec, KVCacheConfig, KVCacheGroup, KVCacheLayout, KVCacheTensor
 from vllm_metal.pytorch_backend.kv_cache import allocate_kv_cache_split
 
 # Two KVCacheTensors where tensors[0].size <= chunk_limit < tensors[1].size
-spec_small = FullAttentionSpec(block_size=16, num_kv_heads=2, head_size=64, dtype=torch.bfloat16)
-spec_big = FullAttentionSpec(block_size=16, num_kv_heads=2, head_size=64, dtype=torch.bfloat16)
+spec_small = AttentionSpec(block_size=16, num_kv_heads=2, head_size=64, dtype=torch.bfloat16)
+spec_big = AttentionSpec(block_size=16, num_kv_heads=2, head_size=64, dtype=torch.bfloat16)
 page_bytes = spec_small.page_size_bytes
 num_blocks = 16
 layer_bytes = num_blocks * page_bytes  # 16 * 16 * 2 * 64 * 2 * 2 = 131072 B
 
-t0 = KVCacheTensor(size=layer_bytes, shared_by=["l0"], offset=0, layer_stride=layer_bytes)
-t1 = KVCacheTensor(size=3 * layer_bytes, shared_by=["l1", "l2", "l3"], offset=0, layer_stride=layer_bytes)
+t0 = KVCacheTensor(size=layer_bytes, layers=["l0"], offset=0, layer_stride=layer_bytes)
+t1 = KVCacheTensor(size=3 * layer_bytes, layers=["l1", "l2", "l3"], offset=0, layer_stride=layer_bytes)
 cfg = KVCacheConfig(
     num_blocks=num_blocks,
     kv_cache_tensors=[t0, t1],
     kv_cache_groups=[
-        KVCacheGroupSpec(layer_names=["l0"], kv_cache_spec=spec_small),
-        KVCacheGroupSpec(layer_names=["l1", "l2", "l3"], kv_cache_spec=spec_big),
+        KVCacheGroup(kv_cache_specs={"l0": spec_small}, block_size=16),
+        KVCacheGroup(kv_cache_specs={"l1": spec_big, "l2": spec_big, "l3": spec_big}, block_size=16),
     ],
 )
 chunk_limit = 2 * layer_bytes  # t0 fits, t1 exceeds!

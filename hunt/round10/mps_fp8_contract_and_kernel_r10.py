@@ -128,8 +128,10 @@ for recipe_name, act_gs, w_gs in [
                     k, n = 64, 32
                     cfg = Fp8LinearLayerConfig(
                         weight_shape=(n, k),
-                        activation_quant_key=QuantKey(dtype=torch.float8_e4m3fn, scale=ScaleDesc(torch.float32, act_gs), symmetric=True),
-                        weight_quant_key=QuantKey(dtype=torch.float8_e4m3fn, scale=ScaleDesc(torch.float32, w_gs), symmetric=True),
+                        input_dtype=out_dtype,
+                        out_dtype=out_dtype,
+                        activation_quant_key=QuantKey(dtype=torch.float8_e4m3fn, scale=ScaleDesc(torch.float32, False, act_gs), symmetric=True),
+                        weight_quant_key=QuantKey(dtype=torch.float8_e4m3fn, scale=ScaleDesc(torch.float32, True, w_gs), symmetric=True),
                     )
                     kern = fp8.MPSFp8LinearKernel(cfg, [])
                     a = torch.randn(m, k, device=device, dtype=torch.float32).clamp(-4, 4).to(torch.float8_e4m3fn)

@@ -136,17 +136,9 @@ for state_dtype_name, state_dtype in [("bf16", mx.bfloat16), ("fp32", mx.float32
             d_model, L_cache = 16, 4
             inner = DummyShortConv(d_model, L_cache, bias=False, dtype=mx.bfloat16)
             mx.eval(inner.parameters())
-            cache_gpu = PagedStateCache(
-                num_layers=1, num_slots=8, conv_state_shape=(L_cache - 1, d_model),
-                ssm_state_shape=None, dtype=state_dtype, layer_group_ordinals=(0,),
-            )
-            cache_ref = PagedStateCache(
-                num_layers=1, num_slots=8, conv_state_shape=(L_cache - 1, d_model),
-                ssm_state_shape=None, dtype=state_dtype, layer_group_ordinals=(0,),
-            )
             init_state = mx.random.normal((8, L_cache - 1, d_model)).astype(state_dtype)
-            cache_gpu.conv_states[0] = init_state
-            cache_ref.conv_states[0] = mx.array(init_state)
+            cache_gpu = PagedStateCache([[init_state]], group_ordinals=[0])
+            cache_ref = PagedStateCache([[mx.array(init_state)]], group_ordinals=[0])
 
             wrapper_gpu = ShortConvPagedWrapper(inner, 0, 0, cache_gpu)
             wrapper_ref = ShortConvPagedWrapper(inner, 0, 0, cache_ref)
@@ -157,7 +149,7 @@ for state_dtype_name, state_dtype in [("bf16", mx.bfloat16), ("fp32", mx.float32
             x = mx.random.normal((1, cu[-1], d_model)).astype(mx.bfloat16)
             slots = list(range(len(seq_lens)))
             ctx = PagedAttentionContext(
-                is_prefill=True, slot_mapping=[], block_tables=[], context_lens=seq_lens,
+                slot_mapping=[], block_tables=[], context_lens=seq_lens,
                 cu_seqlens=cu, state_group_slot_mappings=(slots,),
             )
             set_context(ctx)
@@ -184,13 +176,13 @@ try:
     nn.quantize(inner, group_size=64, bits=4, class_predicate=lambda p, m: p == "out_proj")
     mx.eval(inner.parameters())
     cache = PagedStateCache(
-        num_layers=1, num_slots=4, conv_state_shape=(L_cache - 1, d_model),
-        ssm_state_shape=None, dtype=mx.float32, layer_group_ordinals=(0,),
+        [[mx.zeros((4, L_cache - 1, d_model), dtype=mx.float32)]],
+        group_ordinals=[0],
     )
     wrapper = ShortConvPagedWrapper(inner, 0, 0, cache)
     x = mx.random.normal((1, 3, d_model)).astype(mx.bfloat16)
     ctx = PagedAttentionContext(
-        is_prefill=True, slot_mapping=[], block_tables=[], context_lens=[3],
+        slot_mapping=[], block_tables=[], context_lens=[3],
         cu_seqlens=[0, 3], state_group_slot_mappings=([0],),
     )
     set_context(ctx)
@@ -240,8 +232,11 @@ results = {}
 # Case 1: Empty batch (cu_seqlens=[0]) or decode count mismatch
 inner = FakeMamba2Mixer()
 cache = PagedStateCache(
-    num_layers=1, num_slots=8, conv_state_shape=(2, 16),
-    ssm_state_shape=(1, 32), dtype=mx.float32, layer_group_ordinals=(0,),
+    [
+        [mx.zeros((8, 2, 16), dtype=mx.float32)],
+        [mx.zeros((8, 1, 32), dtype=mx.float32)],
+    ],
+    group_ordinals=[0],
 )
 wrapper = Mamba2PagedStateWrapper(inner, 0, 0, cache)
 
@@ -249,7 +244,7 @@ wrapper = Mamba2PagedStateWrapper(inner, 0, 0, cache)
 try:
     x = mx.ones((1, 5, 16), dtype=mx.float32)
     ctx = PagedAttentionContext(
-        is_prefill=True, slot_mapping=[], block_tables=[], context_lens=[2, 3],
+        slot_mapping=[], block_tables=[], context_lens=[2, 3],
         cu_seqlens=[0, 2, 5], num_decode_requests=1, state_group_slot_mappings=([0, 1],),
     )
     set_context(ctx)

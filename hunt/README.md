@@ -1,0 +1,3 @@
+# vllm-metal Bug Hunt Suites
+
+- `round10/` — Round 10 (`26633d0f`, `086c2ad2..origin/main` 16 commits): vLLM 0.36.0 (`#1727`) automated contract surface diff (`v0.35 -> v0.36`), PyTorch-MPS structured outputs (`#1726`), split Metal-buffer KV cache (`#1683`), W8A8 E4M3 FP8 linear (`#1668`), Align-mode deferred state materialization (`#1539`), Mamba-2 mixed-step batched decode (`#1725`), LFM ShortConv packed Metal kernel (`#1575`), LongRoPE `max_model_len` factor selection (`#1710`), MLA 16x8x4 Split-KV (`#1526`), and KV offload 0.36.0 partial-load (`#1727`). Includes upgraded infrastructure (`common_r10.py`, `surface_diff_v036.py`, `diff_oracle.py`, `stateful_scheduler_sm.py`) and standalone minimal reproducers under `round10/probes/`.
